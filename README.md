@@ -20,6 +20,26 @@ It only works for addresses in the Netherlands. No account, no API key, no cloud
 
 > **Bron: CBS, Kadaster/PDOK.** Roof heights: © 3DBAG by tudelft3d and 3DGI. See [Data and attribution](#data-and-attribution).
 
+## Installation
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=huis-en-buurt-nl&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=huis_en_buurt)
+
+### Home Assistant Marketplace
+
+1. Open **Settings → Marketplace**, search for **Huis & buurt NL** and install it. Until the integration is listed
+   in the Marketplace catalogue, add `https://github.com/the-cyberspace/huis-en-buurt-nl` as a custom repository of
+   type **Integration** (this needs a GitHub account connected to the Marketplace).
+2. Restart Home Assistant.
+
+### Manual
+
+1. Copy `custom_components/huis_en_buurt` from the [latest release](https://github.com/the-cyberspace/huis-en-buurt-nl/releases)
+   to `<config>/custom_components/huis_en_buurt`.
+2. Restart Home Assistant.
+
+Requires Home Assistant 2026.12 or newer.
+
 ## What you can do with it
 
 - See at a glance how old your home is, how big it is and how high the roof is, for example when you plan solar panels or a heat pump.
@@ -93,26 +113,6 @@ Screenshots from a clean Home Assistant 2026.12 test instance, with public demo 
 </picture>
 
 *The integration page, with the integration's own icon.*
-
-## Installation
-
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=huis-en-buurt-nl&category=integration)
-[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=huis_en_buurt)
-
-### Home Assistant Marketplace
-
-1. Open **Settings → Marketplace**, search for **Huis & buurt NL** and install it. Until the integration is listed
-   in the Marketplace catalogue, add `https://github.com/the-cyberspace/huis-en-buurt-nl` as a custom repository of
-   type **Integration** (this needs a GitHub account connected to the Marketplace).
-2. Restart Home Assistant.
-
-### Manual
-
-1. Copy `custom_components/huis_en_buurt` from the [latest release](https://github.com/the-cyberspace/huis-en-buurt-nl/releases)
-   to `<config>/custom_components/huis_en_buurt`.
-2. Restart Home Assistant.
-
-Requires Home Assistant 2026.12 or newer.
 
 ## Setup
 
