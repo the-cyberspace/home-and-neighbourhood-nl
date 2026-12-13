@@ -8,7 +8,7 @@
           "address": "Address"
         },
         "data_description": {
-          "address": "Street and house number with town, or postcode and house number. The address is only sent to PDOK (Kadaster) to look it up."
+          "address": "Street and house number with town, or postcode and house number. The address is only sent to PDOK (Kadaster, the Dutch land registry) to look it up."
         }
       },
       "reconfigure": {
@@ -17,7 +17,7 @@
           "address": "Address"
         },
         "data_description": {
-          "address": "Street and house number with town, or postcode and house number. The address is only sent to PDOK (Kadaster) to look it up."
+          "address": "Street and house number with town, or postcode and house number. The address is only sent to PDOK (Kadaster, the Dutch land registry) to look it up."
         }
       },
       "pick": {
@@ -34,7 +34,7 @@
       "cannot_connect": "Could not reach PDOK. Try again later.",
       "no_results": "No address found. Check the spelling or try postcode and house number.",
       "too_short": "Enter at least 3 characters.",
-      "unusable_address": "This address has no usable BAG object."
+      "unusable_address": "This address has no usable BAG object (Dutch register of addresses and buildings)."
     },
     "abort": {
       "already_configured": "This address is already set up.",
@@ -55,7 +55,7 @@
         "data_description": {
           "house_type": "Adds the neighbourhood average for this house type and uses it in the comparison.",
           "gas_entity": "Total gas consumption in m³ (with long-term statistics). Leave empty to skip the comparison.",
-          "electricity_entity": "Total electricity taken from the grid in kWh. CBS compares electricity supplied by the grid.",
+          "electricity_entity": "Total electricity taken from the grid in kWh (with long-term statistics); the CBS figures cover electricity supplied by the grid. Leave empty to skip the comparison.",
           "use_3dbag": "One extra request per month to api.3dbag.nl (TU Delft / 3DGI)."
         }
       }
@@ -66,7 +66,7 @@
       "options": {
         "none": "Not set",
         "terraced": "Terraced house",
-        "corner": "Corner house",
+        "corner": "End-of-terrace house",
         "semi_detached": "Semi-detached house",
         "detached": "Detached house",
         "apartment": "Apartment"

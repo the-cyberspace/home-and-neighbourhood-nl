@@ -6,7 +6,7 @@ A Home Assistant integration that shows **facts about your home and your neighbo
   median roof height and the roof area of the building.
 - **Your neighbourhood (CBS Kerncijfers Wijken en Buurten):** name, residents, homes, households, average WOZ value,
   share of homes with solar panels, gas-free homes, owner-occupied homes, population density.
-- **Energy in the neighbourhood:** average gas and electricity use per home, also per house type (terraced, corner,
+- **Energy in the neighbourhood:** average gas and electricity use per home, also per house type (terraced, end-of-terrace,
   semi-detached, detached, apartment) and for the whole municipality.
 - **Optional comparison:** your own gas and electricity use over the last 365 days against the neighbourhood average
   for your house type, as a percentage. This is computed locally from Home Assistant's long-term statistics.
@@ -15,7 +15,7 @@ It only works for addresses in the Netherlands. No account, no API key, no cloud
 
 > **Bron: CBS, Kadaster/PDOK.** Roof heights: © 3DBAG by tudelft3d and 3DGI. See [Data and attribution](#data-and-attribution).
 
-## What you can do with it / Wat kun je ermee
+## What you can do with it
 
 - See at a glance how old your home is, how big it is and how high the roof is, for example when you plan solar panels or a heat pump.
 - Compare your own gas use with similar homes in your neighbourhood (100 % = average for your house type).
@@ -102,7 +102,7 @@ YAML configuration is not supported.
 
 | Option | Default | Description |
 |---|---|---|
-| House type | Not set | Terraced, corner, semi-detached, detached or apartment. Adds two sensors with the neighbourhood average for that house type, and makes the comparison use it. |
+| House type | Not set | Terraced, end-of-terrace, semi-detached, detached or apartment. Adds two sensors with the neighbourhood average for that house type, and makes the comparison use it. |
 | Gas meter | – | A sensor with total gas use in m³ and long-term statistics (for example the gas meter of your P1/DSMR integration). Adds *Gas use compared to neighbourhood*. |
 | Electricity meter (from grid) | – | A sensor with total electricity taken from the grid in kWh. CBS publishes electricity *supplied by the grid* per home, so use your grid import, not your total consumption. |
 | Roof heights from 3DBAG | On | Off = no request to api.3dbag.nl and no roof sensors. |
@@ -245,6 +245,28 @@ See [docs/data-usage.md](docs/data-usage.md).
 Settings → Devices & services → Huis & buurt NL → ⋮ → **Delete**. This also removes the cached data in `.storage`.
 Then uninstall it in the Marketplace (or delete `custom_components/huis_en_buurt`) and restart Home Assistant.
 
+## Languages
+
+The integration (setup, options, entity names, errors and repairs) is available in **English, Dutch (Nederlands),
+French (Français) and German (Deutsch)**. Home Assistant picks the language of your user profile; other languages fall
+back to English.
+
+Improvements and new languages are welcome. Copy `custom_components/huis_en_buurt/translations/en.json` to
+`<language code>.json`, translate the values (keep the keys and placeholders such as `{entity_id}` unchanged) and open
+a pull request. `tests/test_translations.py` checks that every language has exactly the keys and placeholders of
+English. Please follow the Home Assistant terminology of your language (for example informal *du* in German, *vous* in
+French).
+
+## In het Nederlands
+
+Huis & buurt NL toont **feiten over je woning en je buurt** uit Nederlandse open data: bouwjaar, gebruiksoppervlakte,
+gebruiksdoel en dakhoogtes van je adres (BAG, 3DBAG), en buurtcijfers van het CBS zoals inwoners, gemiddelde
+WOZ-waarde, woningen met zonnepanelen en het gemiddelde gas- en stroomverbruik per woning en per woningtype. Optioneel
+vergelijkt de integratie lokaal je eigen verbruik (langetermijnstatistieken) met het buurtgemiddelde; je verbruik gaat
+nergens naartoe. Installeren via **Instellingen → Marketplace** (of handmatig), daarna **Instellingen → Apparaten &
+diensten → Integratie toevoegen → Huis & buurt NL** en je adres zoeken. De integratie is beschikbaar in het Engels,
+Nederlands, Frans en Duits; verbeteringen aan de vertalingen zijn welkom via een pull request.
+
 ## Development
 
 ```bash
@@ -254,7 +276,7 @@ python3.14 -m venv .venv && .venv/bin/pip install -r requirements_test.txt
 
 The test fixtures were recorded from the live services for a public building (Markt 1, Gouda: the old town hall)
 with `scripts/record_fixtures.py`. CI runs hassfest, the Marketplace validation action (`hacs/action`, once the
-repository is public), ruff, mypy `--strict` and pytest.
+repository is public), ruff, mypy `--strict` and pytest (including the translation check).
 
 ## Licence
 

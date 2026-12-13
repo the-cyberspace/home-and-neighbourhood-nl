@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zoek je adres",
-        "description": "Gegevens over je woning en buurt uit Nederlandse open data (BAG, CBS, PDOK, 3DBAG).",
+        "description": "Cijfers over je woning en buurt uit Nederlandse open data (BAG, CBS, PDOK, 3DBAG).",
         "data": {
           "address": "Adres"
         },
@@ -54,8 +54,8 @@
         },
         "data_description": {
           "house_type": "Voegt het buurtgemiddelde voor dit woningtype toe en gebruikt dat in de vergelijking.",
-          "gas_entity": "Totaal gasverbruik in m³ (met langetermijnstatistieken). Leeg laten om de vergelijking over te slaan.",
-          "electricity_entity": "Totale afname van het net in kWh. CBS vergelijkt de levering door het net.",
+          "gas_entity": "Totaal gasverbruik in m³ (met langetermijnstatistieken). Laat leeg om de vergelijking over te slaan.",
+          "electricity_entity": "Totale stroomafname van het net in kWh (met langetermijnstatistieken); de CBS-cijfers gaan over door het net geleverde stroom. Laat leeg om de vergelijking over te slaan.",
           "use_3dbag": "Eén extra verzoek per maand naar api.3dbag.nl (TU Delft / 3DGI)."
         }
       }
@@ -67,7 +67,7 @@
         "none": "Niet ingesteld",
         "terraced": "Tussenwoning",
         "corner": "Hoekwoning",
-        "semi_detached": "Twee-onder-een-kap",
+        "semi_detached": "Twee-onder-een-kapwoning",
         "detached": "Vrijstaande woning",
         "apartment": "Appartement"
       }
@@ -111,10 +111,10 @@
         "name": "Gemiddeld stroomverbruik per woning"
       },
       "gas_house_type": {
-        "name": "Gemiddeld gasverbruik eigen woningtype"
+        "name": "Gemiddeld gasverbruik voor mijn woningtype"
       },
       "electricity_house_type": {
-        "name": "Gemiddeld stroomverbruik eigen woningtype"
+        "name": "Gemiddeld stroomverbruik voor mijn woningtype"
       },
       "residents": {
         "name": "Inwoners"
@@ -132,7 +132,7 @@
         "name": "Gemiddelde WOZ-waarde"
       },
       "solar_share": {
-        "name": "Woningen met zonnestroom"
+        "name": "Woningen met zonnepanelen"
       },
       "gas_free_share": {
         "name": "Aardgasvrije woningen"
@@ -147,22 +147,22 @@
         "name": "Open data opgehaald"
       },
       "gas_comparison": {
-        "name": "Gasverbruik t.o.v. buurt"
+        "name": "Gasverbruik vergeleken met de buurt"
       },
       "electricity_comparison": {
-        "name": "Stroomverbruik t.o.v. buurt"
+        "name": "Stroomverbruik vergeleken met de buurt"
       }
     }
   },
   "exceptions": {
     "cannot_connect": {
-      "message": "Open data ophalen mislukt: {error}"
+      "message": "Het ophalen van de open data is mislukt: {error}"
     }
   },
   "issues": {
     "missing_entity": {
       "title": "Meter voor de vergelijking niet gevonden",
-      "description": "De entiteit {entity_id} die je voor de buurtvergelijking hebt gekozen bestaat niet meer. Kies een andere meter in de opties van Huis & buurt NL, of maak het veld leeg."
+      "description": "De entiteit {entity_id} die je voor de buurtvergelijking hebt gekozen, bestaat niet meer. Kies een andere meter in de opties van Huis & buurt NL of maak het veld leeg."
     }
   }
 }

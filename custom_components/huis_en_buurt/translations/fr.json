@@ -1,0 +1,168 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Trouver votre adresse",
+        "description": "Chiffres sur votre logement et votre quartier issus des données ouvertes néerlandaises (BAG, CBS, PDOK, 3DBAG).",
+        "data": {
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Rue et numéro avec la ville, ou code postal et numéro. L'adresse est uniquement envoyée à PDOK (Kadaster, le cadastre néerlandais) pour la rechercher."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier l'adresse",
+        "data": {
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Rue et numéro avec la ville, ou code postal et numéro. L'adresse est uniquement envoyée à PDOK (Kadaster, le cadastre néerlandais) pour la rechercher."
+        }
+      },
+      "pick": {
+        "title": "Choisir l'adresse",
+        "data": {
+          "address_id": "Adresse"
+        },
+        "data_description": {
+          "address_id": "Résultats de la recherche d'adresse PDOK."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre PDOK. Réessayez plus tard.",
+      "no_results": "Aucune adresse trouvée. Vérifiez l'orthographe ou essayez avec le code postal et le numéro.",
+      "too_short": "Saisissez au moins 3 caractères.",
+      "unusable_address": "Cette adresse n'a pas d'objet BAG exploitable (registre néerlandais des adresses et bâtiments)."
+    },
+    "abort": {
+      "already_configured": "Cette adresse est déjà configurée.",
+      "reconfigure_successful": "L'adresse a été modifiée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Votre propre consommation est uniquement lue dans les statistiques de Home Assistant et n'est jamais envoyée ailleurs.",
+        "data": {
+          "house_type": "Type de logement",
+          "gas_entity": "Compteur de gaz",
+          "electricity_entity": "Compteur d'électricité (prélèvement sur le réseau)",
+          "use_3dbag": "Hauteurs de toit issues de 3DBAG"
+        },
+        "data_description": {
+          "house_type": "Ajoute la moyenne du quartier pour ce type de logement et l'utilise dans la comparaison.",
+          "gas_entity": "Consommation totale de gaz en m³ (avec statistiques à long terme). Laissez vide pour ignorer la comparaison.",
+          "electricity_entity": "Électricité totale prélevée sur le réseau en kWh (avec statistiques à long terme) ; les chiffres du CBS portent sur l'électricité fournie par le réseau. Laissez vide pour ignorer la comparaison.",
+          "use_3dbag": "Une requête supplémentaire par mois vers api.3dbag.nl (TU Delft / 3DGI)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "house_type": {
+      "options": {
+        "none": "Non défini",
+        "terraced": "Maison mitoyenne",
+        "corner": "Maison en bout de rangée",
+        "semi_detached": "Maison jumelée",
+        "detached": "Maison individuelle",
+        "apartment": "Appartement"
+      }
+    }
+  },
+  "device": {
+    "home": {
+      "name": "Logement"
+    },
+    "neighbourhood": {
+      "name": "Quartier"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "build_year": {
+        "name": "Année de construction"
+      },
+      "floor_area": {
+        "name": "Surface utile"
+      },
+      "intended_use": {
+        "name": "Destination du bâtiment"
+      },
+      "ridge_height": {
+        "name": "Hauteur au faîtage"
+      },
+      "roof_height_median": {
+        "name": "Hauteur médiane du toit"
+      },
+      "roof_area": {
+        "name": "Surface de toit"
+      },
+      "neighbourhood": {
+        "name": "Nom du quartier"
+      },
+      "gas_average": {
+        "name": "Consommation moyenne de gaz par logement"
+      },
+      "electricity_average": {
+        "name": "Consommation moyenne d'électricité par logement"
+      },
+      "gas_house_type": {
+        "name": "Consommation moyenne de gaz pour mon type de logement"
+      },
+      "electricity_house_type": {
+        "name": "Consommation moyenne d'électricité pour mon type de logement"
+      },
+      "residents": {
+        "name": "Habitants"
+      },
+      "dwellings": {
+        "name": "Logements"
+      },
+      "households": {
+        "name": "Ménages"
+      },
+      "household_size": {
+        "name": "Taille moyenne des ménages"
+      },
+      "home_value": {
+        "name": "Valeur moyenne des logements (WOZ)"
+      },
+      "solar_share": {
+        "name": "Logements avec panneaux solaires"
+      },
+      "gas_free_share": {
+        "name": "Logements sans gaz naturel"
+      },
+      "owner_occupied_share": {
+        "name": "Logements occupés par leur propriétaire"
+      },
+      "density": {
+        "name": "Densité de population"
+      },
+      "data_fetched": {
+        "name": "Données ouvertes récupérées"
+      },
+      "gas_comparison": {
+        "name": "Consommation de gaz par rapport au quartier"
+      },
+      "electricity_comparison": {
+        "name": "Consommation d'électricité par rapport au quartier"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Impossible de récupérer les données ouvertes : {error}"
+    }
+  },
+  "issues": {
+    "missing_entity": {
+      "title": "Compteur pour la comparaison introuvable",
+      "description": "L'entité {entity_id} choisie pour la comparaison avec le quartier n'existe plus. Choisissez un autre compteur dans les options de Huis & buurt NL ou videz le champ."
+    }
+  }
+}

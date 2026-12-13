@@ -1,0 +1,168 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adresse suchen",
+        "description": "Zahlen zu deinem Zuhause und deiner Nachbarschaft aus niederländischen offenen Daten (BAG, CBS, PDOK, 3DBAG).",
+        "data": {
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Straße und Hausnummer mit Ort oder Postleitzahl und Hausnummer. Die Adresse wird nur zur Suche an PDOK (Kadaster, das niederländische Katasteramt) gesendet."
+        }
+      },
+      "reconfigure": {
+        "title": "Adresse ändern",
+        "data": {
+          "address": "Adresse"
+        },
+        "data_description": {
+          "address": "Straße und Hausnummer mit Ort oder Postleitzahl und Hausnummer. Die Adresse wird nur zur Suche an PDOK (Kadaster, das niederländische Katasteramt) gesendet."
+        }
+      },
+      "pick": {
+        "title": "Adresse auswählen",
+        "data": {
+          "address_id": "Adresse"
+        },
+        "data_description": {
+          "address_id": "Ergebnisse der PDOK-Adresssuche."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PDOK ist nicht erreichbar. Versuche es später erneut.",
+      "no_results": "Keine Adresse gefunden. Prüfe die Schreibweise oder versuche es mit Postleitzahl und Hausnummer.",
+      "too_short": "Gib mindestens 3 Zeichen ein.",
+      "unusable_address": "Zu dieser Adresse gibt es kein verwendbares BAG-Objekt (niederländisches Adress- und Gebäuderegister)."
+    },
+    "abort": {
+      "already_configured": "Diese Adresse ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Adresse wurde geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "description": "Dein eigener Verbrauch wird nur aus den Statistiken von Home Assistant gelesen und nirgendwohin gesendet.",
+        "data": {
+          "house_type": "Haustyp",
+          "gas_entity": "Gaszähler",
+          "electricity_entity": "Stromzähler (Netzbezug)",
+          "use_3dbag": "Dachhöhen aus 3DBAG"
+        },
+        "data_description": {
+          "house_type": "Fügt den Durchschnitt der Nachbarschaft für diesen Haustyp hinzu und verwendet ihn im Vergleich.",
+          "gas_entity": "Gesamter Gasverbrauch in m³ (mit Langzeitstatistiken). Leer lassen, um den Vergleich zu überspringen.",
+          "electricity_entity": "Gesamter Strombezug aus dem Netz in kWh (mit Langzeitstatistiken); die CBS-Zahlen beziehen sich auf den vom Netz gelieferten Strom. Leer lassen, um den Vergleich zu überspringen.",
+          "use_3dbag": "Eine zusätzliche Anfrage pro Monat an api.3dbag.nl (TU Delft / 3DGI)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "house_type": {
+      "options": {
+        "none": "Nicht festgelegt",
+        "terraced": "Reihenmittelhaus",
+        "corner": "Reiheneckhaus",
+        "semi_detached": "Doppelhaushälfte",
+        "detached": "Freistehendes Haus",
+        "apartment": "Wohnung"
+      }
+    }
+  },
+  "device": {
+    "home": {
+      "name": "Zuhause"
+    },
+    "neighbourhood": {
+      "name": "Nachbarschaft"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "build_year": {
+        "name": "Baujahr"
+      },
+      "floor_area": {
+        "name": "Nutzfläche"
+      },
+      "intended_use": {
+        "name": "Nutzungszweck"
+      },
+      "ridge_height": {
+        "name": "Firsthöhe"
+      },
+      "roof_height_median": {
+        "name": "Mediane Dachhöhe"
+      },
+      "roof_area": {
+        "name": "Dachfläche"
+      },
+      "neighbourhood": {
+        "name": "Name der Nachbarschaft"
+      },
+      "gas_average": {
+        "name": "Durchschnittlicher Gasverbrauch pro Wohnung"
+      },
+      "electricity_average": {
+        "name": "Durchschnittlicher Stromverbrauch pro Wohnung"
+      },
+      "gas_house_type": {
+        "name": "Durchschnittlicher Gasverbrauch für meinen Haustyp"
+      },
+      "electricity_house_type": {
+        "name": "Durchschnittlicher Stromverbrauch für meinen Haustyp"
+      },
+      "residents": {
+        "name": "Einwohner"
+      },
+      "dwellings": {
+        "name": "Wohnungen"
+      },
+      "households": {
+        "name": "Haushalte"
+      },
+      "household_size": {
+        "name": "Durchschnittliche Haushaltsgröße"
+      },
+      "home_value": {
+        "name": "Durchschnittlicher Immobilienwert (WOZ-Wert)"
+      },
+      "solar_share": {
+        "name": "Wohnungen mit Solaranlage"
+      },
+      "gas_free_share": {
+        "name": "Wohnungen ohne Erdgas"
+      },
+      "owner_occupied_share": {
+        "name": "Selbstgenutztes Wohneigentum"
+      },
+      "density": {
+        "name": "Bevölkerungsdichte"
+      },
+      "data_fetched": {
+        "name": "Offene Daten abgerufen"
+      },
+      "gas_comparison": {
+        "name": "Gasverbrauch im Vergleich zur Nachbarschaft"
+      },
+      "electricity_comparison": {
+        "name": "Stromverbrauch im Vergleich zur Nachbarschaft"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Die offenen Daten konnten nicht abgerufen werden: {error}"
+    }
+  },
+  "issues": {
+    "missing_entity": {
+      "title": "Zähler für den Vergleich nicht gefunden",
+      "description": "Die für den Nachbarschaftsvergleich gewählte Entität {entity_id} existiert nicht mehr. Wähle in den Optionen von Huis & buurt NL einen anderen Zähler oder leere das Feld."
+    }
+  }
+}

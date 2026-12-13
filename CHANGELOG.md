@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (2026-12-13)
+
+- Translations: French and German added; English and Dutch reviewed (clearer option descriptions, "end-of-terrace
+  house", no abbreviations in sensor names). All four languages have the same keys and placeholders.
+- Test `tests/test_translations.py` (runs in CI): missing or extra keys compared with English, equal placeholders,
+  `strings.json` equal to `en.json`.
+- README: supported languages, how to contribute translations, short Dutch section.
+
 ## 0.1.0 (2026-12-13)
 
 First version (private).
