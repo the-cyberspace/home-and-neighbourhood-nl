@@ -1,0 +1,261 @@
+# Huis & buurt NL
+
+A Home Assistant integration that shows **facts about your home and your neighbourhood** from Dutch open data:
+
+- **Your home (BAG, 3DBAG):** build year, floor area and intended use of the address, plus the ridge height, the
+  median roof height and the roof area of the building.
+- **Your neighbourhood (CBS Kerncijfers Wijken en Buurten):** name, residents, homes, households, average WOZ value,
+  share of homes with solar panels, gas-free homes, owner-occupied homes, population density.
+- **Energy in the neighbourhood:** average gas and electricity use per home, also per house type (terraced, corner,
+  semi-detached, detached, apartment) and for the whole municipality.
+- **Optional comparison:** your own gas and electricity use over the last 365 days against the neighbourhood average
+  for your house type, as a percentage. This is computed locally from Home Assistant's long-term statistics.
+
+It only works for addresses in the Netherlands. No account, no API key, no cloud service of the maker.
+
+> **Bron: CBS, Kadaster/PDOK.** Roof heights: © 3DBAG by tudelft3d and 3DGI. See [Data and attribution](#data-and-attribution).
+
+## What you can do with it / Wat kun je ermee
+
+- See at a glance how old your home is, how big it is and how high the roof is, for example when you plan solar panels or a heat pump.
+- Compare your own gas use with similar homes in your neighbourhood (100 % = average for your house type).
+- Get a notification when your yearly gas use is clearly above the neighbourhood average.
+
+![Two Home Assistant entities cards: "My home" with build year 1459, floor area 1,311 m², ridge height 21.9 m, roof area 824 m² and gas use 74 % of similar homes; "My neighbourhood" with neighbourhood Nieuwe Markt e.o., 1460 residents, average WOZ value €279,000, 5 % homes with solar panels and average gas and electricity use](docs/images/example-cards.png)
+
+*Demo for a public building (Markt 1, Gouda: the old town hall) in a test installation; the 74 % uses imported demo
+statistics. Bron: CBS, Kadaster/PDOK; roof data © 3DBAG by tudelft3d and 3DGI.*
+
+Minimal example: the two cards above (entity IDs as created with an English user interface; check yours under
+Settings → Entities):
+
+```yaml
+type: grid
+columns: 2
+square: false
+cards:
+  - type: entities
+    title: My home
+    entities:
+      - entity: sensor.home_build_year
+        name: Build year
+      - entity: sensor.home_floor_area
+        name: Floor area
+      - entity: sensor.home_ridge_height
+        name: Ridge height
+      - entity: sensor.home_roof_area
+        name: Roof area
+      - entity: sensor.home_gas_use_compared_to_neighbourhood
+        name: My gas use vs. similar homes
+  - type: entities
+    title: My neighbourhood
+    entities:
+      - entity: sensor.neighbourhood_neighbourhood_name
+        name: Neighbourhood
+      - entity: sensor.neighbourhood_residents
+        name: Residents
+      - entity: sensor.neighbourhood_average_home_value_woz
+        name: Average WOZ value
+      - entity: sensor.neighbourhood_homes_with_solar_panels
+        name: Homes with solar panels
+      - entity: sensor.neighbourhood_average_gas_use_per_home
+        name: Gas per home
+      - entity: sensor.neighbourhood_average_gas_use_for_my_house_type
+        name: Gas per terraced house
+      - entity: sensor.neighbourhood_average_electricity_use_per_home
+        name: Electricity per home
+```
+
+The comparison row needs a gas meter in the options, the "terraced house" row a house type.
+
+## Installation
+
+### Home Assistant Marketplace
+
+1. Open **Settings → Marketplace**, search for **Huis & buurt NL** and install it. Until the integration is listed
+   in the Marketplace catalogue, add `https://github.com/the-cyberspace/huis-en-buurt-nl` as a custom repository of
+   type **Integration** (this needs a GitHub account connected to the Marketplace).
+2. Restart Home Assistant.
+
+### Manual
+
+1. Copy `custom_components/huis_en_buurt` from the [latest release](https://github.com/the-cyberspace/huis-en-buurt-nl/releases)
+   to `<config>/custom_components/huis_en_buurt`.
+2. Restart Home Assistant.
+
+Requires Home Assistant 2026.12 or newer.
+
+## Setup
+
+**Settings → Devices & services → Add integration → Huis & buurt NL.**
+
+1. Enter an address: street and house number with the town (`Markt 1 Gouda`), or postcode and house number
+   (`2801 JG 1`).
+2. Pick the right address from the list of results (PDOK address search, at most 10 results).
+
+The entry is named after the town only. One entry per address; you can add several addresses.
+YAML configuration is not supported.
+
+### Options
+
+**Settings → Devices & services → Huis & buurt NL → Configure.**
+
+| Option | Default | Description |
+|---|---|---|
+| House type | Not set | Terraced, corner, semi-detached, detached or apartment. Adds two sensors with the neighbourhood average for that house type, and makes the comparison use it. |
+| Gas meter | – | A sensor with total gas use in m³ and long-term statistics (for example the gas meter of your P1/DSMR integration). Adds *Gas use compared to neighbourhood*. |
+| Electricity meter (from grid) | – | A sensor with total electricity taken from the grid in kWh. CBS publishes electricity *supplied by the grid* per home, so use your grid import, not your total consumption. |
+| Roof heights from 3DBAG | On | Off = no request to api.3dbag.nl and no roof sensors. |
+
+Changing the address later: **⋮ → Reconfigure**.
+
+## Entities
+
+Two service devices are created: **Home** and **Neighbourhood**. Every sensor has an `attribution` attribute.
+Neighbourhood figures carry a `year` attribute: CBS fills in figures over several years, so each figure comes from the
+newest edition that has a value (for example residents 2025, energy 2024, energy per house type 2023).
+
+| Sensor | Device | Unit | Notes |
+|---|---|---|---|
+| Build year | Home | – | `bouwjaar` of the building (pand). Attributes: status, number of buildings of the address, units in the building. |
+| Floor area | Home | m² | `oppervlakte` of the verblijfsobject. |
+| Intended use | Home | – | `gebruiksdoel`, for example `woonfunctie`. |
+| Ridge height | Home | m | 3DBAG ridge above ground level; for flat roofs the 70th percentile roof height (attribute `method`). Attributes: roof type, floors, point cloud and year. |
+| Median roof height | Home | m | Disabled by default. |
+| Roof area | Home | m² | Flat + slanted roof area (attributes). |
+| Gas / Electricity use compared to neighbourhood | Home | % | Only with a meter in the options. 100 % = equal to the reference. Attributes: own use, reference use, reference (house type or neighbourhood), reference year, days, reason when there is no value. |
+| Neighbourhood name | Neighbourhood | – | Attributes: CBS neighbourhood code, district code, municipality, edition. |
+| Average gas use per home | Neighbourhood | m³ | Per year. Attributes: municipality average, averages per house type with year. |
+| Average electricity use per home | Neighbourhood | kWh | Supplied by the grid, per year. Attributes as above plus the average return to the grid. |
+| Average gas / electricity use for my house type | Neighbourhood | m³ / kWh | Only with a house type in the options. |
+| Residents, Homes | Neighbourhood | – | |
+| Households, Average household size, Owner-occupied homes, Population density | Neighbourhood | – / % / inhabitants/km² | Disabled by default. |
+| Average home value (WOZ) | Neighbourhood | EUR | CBS publishes it in thousands of euros; shown in euros. |
+| Homes with solar panels, Gas-free homes | Neighbourhood | % | |
+| Open data fetched | Neighbourhood | timestamp | Diagnostic. |
+
+A value is *unknown* when CBS keeps it secret (small neighbourhoods, code −99997) or has not published it yet.
+
+## How the data is updated
+
+- The integration wakes up **once a day**. Then it only recomputes the comparison with your own use, locally.
+- The open data is downloaded again **at most once every 30 days**, and right after you change the address or the
+  3DBAG option. It is cached in `.storage/huis_en_buurt.<entry id>`, so a restart does not download it again.
+- If PDOK or 3DBAG cannot be reached, the cached data stays in use and the integration retries after 6 hours at the
+  earliest (one INFO line in the log, and one when it works again). Without any cached data the entry is set up
+  again later by Home Assistant.
+
+## Use cases and examples
+
+- Show the build year and floor area on a "home" dashboard, next to the energy label.
+- Keep an eye on your gas use: a weekly notification when you use more than the neighbourhood average for your
+  house type.
+- Use the ridge height and roof area when planning solar panels or a heat pump.
+
+Example automation (generic entity IDs; check yours under Settings → Entities):
+
+```yaml
+automation:
+  - alias: "Gas use above neighbourhood"
+    triggers:
+      - trigger: time
+        at: "19:00:00"
+    conditions:
+      - condition: time
+        weekday: [sun]
+      - condition: numeric_state
+        entity_id: sensor.home_gas_use_compared_to_neighbourhood
+        above: 110
+    actions:
+      - action: notify.notify
+        data:
+          title: "Gas use"
+          message: >-
+            Over the last year you used
+            {{ states('sensor.home_gas_use_compared_to_neighbourhood') }} % of the
+            neighbourhood average for your house type.
+```
+
+Show the attribution "Bron: CBS, Kadaster/PDOK" (and "© 3DBAG by tudelft3d and 3DGI" for roof data) when you publish
+screenshots of these values.
+
+## Data and attribution
+
+| Data | Provider | Licence | Used for |
+|---|---|---|---|
+| PDOK Location API (address search) | Kadaster via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Finding the address in the setup flow |
+| BAG (adres, verblijfsobject, pand) | Kadaster via PDOK | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) | Build year, floor area, intended use |
+| CBS Wijken en Buurten (Kerncijfers, editions 2023–2026) | CBS via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Neighbourhood figures |
+| 3DBAG | 3D geoinformation research group (TU Delft) and 3DGI | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit "© 3DBAG by tudelft3d and 3DGI", [copyright page](https://docs.3dbag.nl/en/copyright/) | Roof heights and roof area |
+
+**Bron: CBS, Kadaster/PDOK.** Details, the changes made to the data and the disclaimer are in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This project is not made, endorsed or supported by CBS, Kadaster,
+PDOK, TU Delft, 3DGI or the Home Assistant project.
+
+## Privacy
+
+- During setup the text you type is sent to the **PDOK Location API**, and the chosen address is looked up in the BAG.
+- The integration stores only the BAG ids of the address and its coordinates (in the config entry) plus the
+  downloaded open data (in `.storage`). The street address itself is not stored; the entry title is the town.
+- Once a month the integration sends to **PDOK** (Kadaster, a Dutch government agency) the BAG ids of the address and
+  its building and a tiny box (about 1 m) around the address point, and to **3DBAG** (if enabled) the BAG id of the
+  building. Like any web request this includes your IP address and a User-Agent
+  `HomeAssistant-HuisEnBuurtNL/<version>`. Nothing else is sent; there is no telemetry and nothing goes to the maker.
+- Your own consumption is read from Home Assistant's statistics and **never leaves Home Assistant**.
+- The address, coordinates, ids and exact figures are not written to the log and are left out of diagnostics.
+
+## Data usage
+
+Measured on 13 December 2026 (compressed, demo address):
+
+| Moment | Requests | Data |
+|---|---|---|
+| Setup (search + choose) | 2 | ≈ 2 kB |
+| Open-data refresh (at most every 30 days) | 9 (8 without 3DBAG) | ≈ 33 kB (≈ 27 kB without 3DBAG) |
+| Daily wake-up, restart, reload | 0 | 0 |
+
+See [docs/data-usage.md](docs/data-usage.md).
+
+## Known limitations
+
+- Only addresses in the Netherlands. Houseboat berths (ligplaats) and caravan pitches (standplaats) have no building
+  in the BAG: you get the neighbourhood figures only.
+- An address with several buildings (pand) uses the building that contains the address point.
+- CBS figures lag behind: energy figures are about two years old, figures per house type often three. Many figures
+  are secret in small neighbourhoods; the comparison then falls back to the neighbourhood average.
+- The comparison needs at least 330 days of long-term statistics for the meter. The neighbourhood figure is for a
+  calendar year, your own figure for the last 365 days, so weather differences are not corrected.
+- 3DBAG heights come from the AHN point cloud of a given year (attribute `point_cloud_year`); recent changes to the
+  roof are not in it.
+
+## Troubleshooting
+
+- **"Could not reach PDOK"** during setup: PDOK is down or your Home Assistant has no internet. Try again later.
+- **"No address found":** try postcode and house number (`2801JG 1`), and add a house letter or addition if there is
+  one.
+- **A sensor is unknown:** CBS keeps the value secret or has not published it; check the `year` attributes.
+- **Comparison is unknown:** see its `reason` attribute: `no_statistics` (the meter has no long-term statistics),
+  `not_enough_history` (less than 330 days), `no_reference` (no neighbourhood figure), `entity_missing` (the meter was
+  removed; a repair issue explains how to fix it).
+- Diagnostics: **Settings → Devices & services → Huis & buurt NL → ⋮ → Download diagnostics** (address and figures
+  are redacted).
+
+## Removal
+
+Settings → Devices & services → Huis & buurt NL → ⋮ → **Delete**. This also removes the cached data in `.storage`.
+Then uninstall it in the Marketplace (or delete `custom_components/huis_en_buurt`) and restart Home Assistant.
+
+## Development
+
+```bash
+python3.14 -m venv .venv && .venv/bin/pip install -r requirements_test.txt
+.venv/bin/pytest --cov
+```
+
+The test fixtures were recorded from the live services for a public building (Markt 1, Gouda: the old town hall)
+with `scripts/record_fixtures.py`. CI runs hassfest, the Marketplace validation action (`hacs/action`, once the
+repository is public), ruff, mypy `--strict` and pytest.
+
+## Licence
+
+The code is [MIT](LICENSE). The open data keeps its own licence, see [Data and attribution](#data-and-attribution).

@@ -1,0 +1,13 @@
+{
+  "domain": "huis_en_buurt",
+  "name": "Huis & buurt NL",
+  "after_dependencies": ["recorder"],
+  "codeowners": ["@the-cyberspace"],
+  "config_flow": true,
+  "documentation": "https://github.com/the-cyberspace/huis-en-buurt-nl",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/the-cyberspace/huis-en-buurt-nl/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

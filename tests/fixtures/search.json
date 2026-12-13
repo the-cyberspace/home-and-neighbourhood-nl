@@ -1,0 +1,71 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "collection_geometry_type": "POINT",
+    "collection_id": "adres",
+    "collection_version": 1,
+    "display_name": "Markt 1, 2801JG Gouda, Gouda (Zuid-Holland)",
+    "highlight": "<b>Markt</b> <b>1</b>, 2801JG <b>Gouda</b>, <b>Gouda</b> (Zuid-Holland)",
+    "href": [
+     "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/adres/items/245b5081-166e-54dd-aff5-cc7c3f101920?f=json"
+    ],
+    "score": 0.045853301882743835
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.710473766836767,
+     52.011528203506394
+    ]
+   },
+   "id": "245b5081-166e-54dd-aff5-cc7c3f101920"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "collection_geometry_type": "POINT",
+    "collection_id": "adres",
+    "collection_version": 1,
+    "display_name": "Nieuwe Markt 1, 2801GP Gouda, Gouda (Zuid-Holland)",
+    "highlight": "Nieuwe <b>Markt</b> <b>1</b>, 2801GP <b>Gouda</b>, <b>Gouda</b> (Zuid-Holland)",
+    "href": [
+     "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/adres/items/e813296c-d20e-582e-93a5-2e4c666a970c?f=json"
+    ],
+    "score": 0.043755169957876205
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.711169313547266,
+     52.01292490806467
+    ]
+   },
+   "id": "e813296c-d20e-582e-93a5-2e4c666a970c"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "collection_geometry_type": "POINT",
+    "collection_id": "adres",
+    "collection_version": 1,
+    "display_name": "Markt 10, 2801JG Gouda, Gouda (Zuid-Holland)",
+    "highlight": "<b>Markt</b> <b>10</b>, 2801JG <b>Gouda</b>, <b>Gouda</b> (Zuid-Holland)",
+    "href": [
+     "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/adres/items/915038ee-d590-58b6-a80e-2bd26ba8c81c?f=json"
+    ],
+    "score": 0.011377990245819092
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.7109909979336235,
+     52.011337898114384
+    ]
+   },
+   "id": "915038ee-d590-58b6-a80e-2bd26ba8c81c"
+  }
+ ]
+}

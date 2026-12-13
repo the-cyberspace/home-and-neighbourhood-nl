@@ -1,0 +1,35 @@
+{
+ "type": "Feature",
+ "properties": {
+  "adresseerbaar_object_identificatie": "0513010013060645",
+  "adresseerbaar_object_type": "Verblijfsobject",
+  "bronhouder_identificatie": "0513",
+  "bronhouder_naam": "Gouda",
+  "huisletter": null,
+  "huisnummer": "1",
+  "identificatie": "0513200000018629",
+  "openbare_ruimte_identificatie": "0513300000004708",
+  "openbare_ruimte_naam": "Markt",
+  "openbare_ruimte_naam_kort": null,
+  "openbare_ruimte_rdf_seealso": "http://bag.basisregistraties.overheid.nl/bag/id/openbare-ruimte/0513300000004708",
+  "openbare_ruimte_status": "Naamgeving uitgegeven",
+  "postcode": "2801JG",
+  "provincie_afkorting": "ZH",
+  "provincie_naam": "Zuid-Holland",
+  "rdf_seealso": "http://bag.basisregistraties.overheid.nl/bag/id/nummeraanduiding/0513200000018629",
+  "status": "Naamgeving uitgegeven",
+  "toevoeging": null,
+  "woonplaats_identificatie": "1005",
+  "woonplaats_naam": "Gouda",
+  "woonplaats_rdf_seealso": "http://bag.basisregistraties.overheid.nl/bag/id/woonplaats/1005",
+  "woonplaats_status": "Woonplaats aangewezen"
+ },
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   4.710473766836767,
+   52.011528203506394
+  ]
+ },
+ "id": "245b5081-166e-54dd-aff5-cc7c3f101920"
+}

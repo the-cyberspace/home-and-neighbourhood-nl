@@ -1,0 +1,168 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Find your address",
+        "description": "Home and neighbourhood figures from Dutch open data (BAG, CBS, PDOK, 3DBAG).",
+        "data": {
+          "address": "Address"
+        },
+        "data_description": {
+          "address": "Street and house number with town, or postcode and house number. The address is only sent to PDOK (Kadaster) to look it up."
+        }
+      },
+      "reconfigure": {
+        "title": "Change address",
+        "data": {
+          "address": "Address"
+        },
+        "data_description": {
+          "address": "Street and house number with town, or postcode and house number. The address is only sent to PDOK (Kadaster) to look it up."
+        }
+      },
+      "pick": {
+        "title": "Choose the address",
+        "data": {
+          "address_id": "Address"
+        },
+        "data_description": {
+          "address_id": "Results of the PDOK address search."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach PDOK. Try again later.",
+      "no_results": "No address found. Check the spelling or try postcode and house number.",
+      "too_short": "Enter at least 3 characters.",
+      "unusable_address": "This address has no usable BAG object."
+    },
+    "abort": {
+      "already_configured": "This address is already set up.",
+      "reconfigure_successful": "The address has been changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Your own consumption is only read from Home Assistant's statistics and is never sent anywhere.",
+        "data": {
+          "house_type": "House type",
+          "gas_entity": "Gas meter",
+          "electricity_entity": "Electricity meter (from grid)",
+          "use_3dbag": "Roof heights from 3DBAG"
+        },
+        "data_description": {
+          "house_type": "Adds the neighbourhood average for this house type and uses it in the comparison.",
+          "gas_entity": "Total gas consumption in m³ (with long-term statistics). Leave empty to skip the comparison.",
+          "electricity_entity": "Total electricity taken from the grid in kWh. CBS compares electricity supplied by the grid.",
+          "use_3dbag": "One extra request per month to api.3dbag.nl (TU Delft / 3DGI)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "house_type": {
+      "options": {
+        "none": "Not set",
+        "terraced": "Terraced house",
+        "corner": "Corner house",
+        "semi_detached": "Semi-detached house",
+        "detached": "Detached house",
+        "apartment": "Apartment"
+      }
+    }
+  },
+  "device": {
+    "home": {
+      "name": "Home"
+    },
+    "neighbourhood": {
+      "name": "Neighbourhood"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "build_year": {
+        "name": "Build year"
+      },
+      "floor_area": {
+        "name": "Floor area"
+      },
+      "intended_use": {
+        "name": "Intended use"
+      },
+      "ridge_height": {
+        "name": "Ridge height"
+      },
+      "roof_height_median": {
+        "name": "Median roof height"
+      },
+      "roof_area": {
+        "name": "Roof area"
+      },
+      "neighbourhood": {
+        "name": "Neighbourhood name"
+      },
+      "gas_average": {
+        "name": "Average gas use per home"
+      },
+      "electricity_average": {
+        "name": "Average electricity use per home"
+      },
+      "gas_house_type": {
+        "name": "Average gas use for my house type"
+      },
+      "electricity_house_type": {
+        "name": "Average electricity use for my house type"
+      },
+      "residents": {
+        "name": "Residents"
+      },
+      "dwellings": {
+        "name": "Homes"
+      },
+      "households": {
+        "name": "Households"
+      },
+      "household_size": {
+        "name": "Average household size"
+      },
+      "home_value": {
+        "name": "Average home value (WOZ)"
+      },
+      "solar_share": {
+        "name": "Homes with solar panels"
+      },
+      "gas_free_share": {
+        "name": "Gas-free homes"
+      },
+      "owner_occupied_share": {
+        "name": "Owner-occupied homes"
+      },
+      "density": {
+        "name": "Population density"
+      },
+      "data_fetched": {
+        "name": "Open data fetched"
+      },
+      "gas_comparison": {
+        "name": "Gas use compared to neighbourhood"
+      },
+      "electricity_comparison": {
+        "name": "Electricity use compared to neighbourhood"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Could not fetch the open data: {error}"
+    }
+  },
+  "issues": {
+    "missing_entity": {
+      "title": "Meter for the comparison not found",
+      "description": "The entity {entity_id} chosen for the neighbourhood comparison no longer exists. Choose another meter in the options of Huis & buurt NL, or clear the field."
+    }
+  }
+}

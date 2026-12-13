@@ -1,0 +1,51 @@
+{
+ "type": "FeatureCollection",
+ "timeStamp": "2026-12-13T13:49:22Z",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "aantal_huishoudens": 35577,
+    "aantal_inwoners": 76514,
+    "bevolkingsdichtheid_inwoners_per_km2": 4638,
+    "gemeentecode": "GM0513",
+    "gemeentenaam": "Gouda",
+    "gemiddelde_huishoudsgrootte": 2.1,
+    "indelingswijziging_wijken_en_buurten": 1,
+    "jaar": 2025,
+    "jrstatcode": "2025GM0513",
+    "mannen": 37559,
+    "omgevingsadressendichtheid": 2591,
+    "oppervlakte_land_in_ha": 1650,
+    "oppervlakte_totaal_in_ha": 1811,
+    "oppervlakte_water_in_ha": 161,
+    "perc_geb_buiten_nl_met_herkomstlnd_buiten_europa": 10,
+    "perc_geb_buiten_nl_met_herkomstlnd_in_europa_ex_nl": 5,
+    "perc_geb_in_nl_met_herkomstland_buiten_europa": 10,
+    "perc_geb_in_nl_met_herkomstland_in_europa_ex_nl": 5,
+    "percentage_eenpersoonshuishoudens": 40,
+    "percentage_geb_in_nl_met_herkomstland_nederland": 70,
+    "percentage_gehuwd": 38,
+    "percentage_gescheid": 8,
+    "percentage_huishoudens_met_kinderen": 32,
+    "percentage_huishoudens_zonder_kinderen": 28,
+    "percentage_met_herkomstland_buiten_europa": 25,
+    "percentage_met_herkomstland_nederland": 70,
+    "percentage_met_herkomstland_uit_europa_excl_nl": 10,
+    "percentage_ongehuwd": 49,
+    "percentage_personen_0_tot_15_jaar": 15,
+    "percentage_personen_15_tot_25_jaar": 11,
+    "percentage_personen_25_tot_45_jaar": 27,
+    "percentage_personen_45_tot_65_jaar": 26,
+    "percentage_personen_65_jaar_en_ouder": 21,
+    "percentage_verweduwd": 5,
+    "stedelijkheid_adressen_per_km2": 1,
+    "vrouwen": 38955,
+    "water": "NEE"
+   },
+   "geometry": null,
+   "id": "83216ee5-0253-518c-8245-9b9c40767c14"
+  }
+ ],
+ "numberReturned": 1
+}

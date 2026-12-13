@@ -1,0 +1,19 @@
+{
+ "type": "FeatureCollection",
+ "timeStamp": "2026-12-13T13:49:22Z",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "gm_code": "GM0513",
+    "gm_naam": "Gouda",
+    "jaar": "2026",
+    "jrstatcode": "2026GM0513",
+    "water": "NEE"
+   },
+   "geometry": null,
+   "id": "fb4fabf7-ccfe-52e1-8ddd-4856c079359e"
+  }
+ ],
+ "numberReturned": 1
+}

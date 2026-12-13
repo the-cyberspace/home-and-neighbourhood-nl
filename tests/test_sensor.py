@@ -1,0 +1,225 @@
+"""Sensor tests (values from the Gouda demo fixtures)."""
+
+from __future__ import annotations
+
+from unittest.mock import patch
+
+from homeassistant.const import ATTR_ATTRIBUTION, ATTR_UNIT_OF_MEASUREMENT
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import (
+    device_registry as dr,
+    entity_registry as er,
+    issue_registry as ir,
+)
+import pytest
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.test_util.aiohttp import (
+    AiohttpClientMocker,
+)
+
+from custom_components.huis_en_buurt.const import (
+    CONF_ELECTRICITY_ENTITY,
+    CONF_GAS_ENTITY,
+    CONF_HOUSE_TYPE,
+    DOMAIN,
+)
+
+pytestmark = pytest.mark.freeze_time("2026-12-13 12:00:00+00:00")
+USAGE = "custom_components.huis_en_buurt.coordinator.async_own_usage"
+
+
+async def _setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+    if hass.config_entries.async_get_entry(entry.entry_id) is None:
+        entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+
+async def test_home_and_neighbourhood_sensors(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """All default sensors carry the right values, units and attribution."""
+    await _setup(hass, mock_config_entry)
+
+    expected = {
+        "sensor.home_build_year": "1459",
+        "sensor.home_floor_area": "1311",
+        "sensor.home_intended_use": "kantoorfunctie,bijeenkomstfunctie,overige gebruiksfunctie",
+        "sensor.home_ridge_height": "21.9",
+        "sensor.home_roof_area": "823.7",
+        "sensor.neighbourhood_neighbourhood_name": "Nieuwe Markt e.o.",
+        "sensor.neighbourhood_average_gas_use_per_home": "660",
+        "sensor.neighbourhood_average_electricity_use_per_home": "1920",
+        "sensor.neighbourhood_residents": "1460",
+        "sensor.neighbourhood_homes": "957",
+        "sensor.neighbourhood_average_home_value_woz": "279000",
+        "sensor.neighbourhood_homes_with_solar_panels": "5",
+        "sensor.neighbourhood_gas_free_homes": "6",
+    }
+    for entity_id, value in expected.items():
+        state = hass.states.get(entity_id)
+        assert state is not None, entity_id
+        assert state.state == value, entity_id
+
+    gas = hass.states.get("sensor.neighbourhood_average_gas_use_per_home")
+    assert gas.attributes[ATTR_UNIT_OF_MEASUREMENT] == "m³"
+    assert gas.attributes["year"] == 2024
+    assert gas.attributes["municipality_average"] == 730
+    assert gas.attributes["terraced_average"] == 990
+    assert gas.attributes["terraced_year"] == 2023
+    assert gas.attributes["detached_average"] is None
+    assert "CBS" in gas.attributes[ATTR_ATTRIBUTION]
+    assert "PDOK" in gas.attributes[ATTR_ATTRIBUTION]
+    ridge = hass.states.get("sensor.home_ridge_height")
+    assert ridge.attributes["method"] == "ridge"
+    assert "3DBAG" in ridge.attributes[ATTR_ATTRIBUTION]
+    hood = hass.states.get("sensor.neighbourhood_neighbourhood_name")
+    assert hood.attributes["municipality"] == "Gouda"
+
+    # Less common sensors are disabled by default.
+    for entity_id in (
+        "sensor.home_median_roof_height",
+        "sensor.neighbourhood_households",
+        "sensor.neighbourhood_population_density",
+    ):
+        entry = entity_registry.async_get(entity_id)
+        assert (
+            entry is not None
+            and entry.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+        )
+
+    fetched = entity_registry.async_get("sensor.neighbourhood_open_data_fetched")
+    assert fetched.entity_category is not None
+
+    devices = dr.async_entries_for_config_entry(
+        device_registry, mock_config_entry.entry_id
+    )
+    assert {d.entry_type for d in devices} == {dr.DeviceEntryType.SERVICE}
+    assert len(devices) == 2
+    assert all(
+        (DOMAIN, f"{mock_config_entry.entry_id}_{key}") in d.identifiers
+        for d, key in zip(
+            sorted(devices, key=lambda d: d.name or ""),
+            ("home", "neighbourhood"),
+            strict=True,
+        )
+    )
+
+
+async def test_house_type_and_comparison(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    issue_registry: ir.IssueRegistry,
+) -> None:
+    """House type sensors and the local comparison."""
+    hass.states.async_set("sensor.gas_meter", "1000", {"unit_of_measurement": "m³"})
+    hass.states.async_set("sensor.grid_import", "5000", {"unit_of_measurement": "kWh"})
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        options={
+            CONF_HOUSE_TYPE: "terraced",
+            CONF_GAS_ENTITY: "sensor.gas_meter",
+            CONF_ELECTRICITY_ENTITY: "sensor.grid_import",
+        },
+    )
+
+    async def usage(hass: HomeAssistant, entity_id: str) -> tuple[float, int] | None:
+        return {"sensor.gas_meter": (792.4, 365), "sensor.grid_import": (1000.0, 120)}[
+            entity_id
+        ]
+
+    with patch(USAGE, side_effect=usage):
+        await _setup(hass, mock_config_entry)
+
+    assert (
+        hass.states.get("sensor.neighbourhood_average_gas_use_for_my_house_type").state
+        == "990"
+    )
+    assert (
+        hass.states.get(
+            "sensor.neighbourhood_average_electricity_use_for_my_house_type"
+        ).state
+        == "2160"
+    )
+    gas = hass.states.get("sensor.home_gas_use_compared_to_neighbourhood")
+    assert gas.state == "80"  # 792 / 990
+    assert gas.attributes["reference"] == "neighbourhood_house_type"
+    assert gas.attributes["reference_year"] == 2023
+    assert gas.attributes["own_usage"] == 792
+    elec = hass.states.get("sensor.home_electricity_use_compared_to_neighbourhood")
+    assert elec.state == "unknown"
+    assert elec.attributes["reason"] == "not_enough_history"
+    assert len(issue_registry.issues) == 0
+
+
+@pytest.mark.parametrize(
+    ("house_type", "usage", "state", "reason", "reference"),
+    [
+        ("detached", (1320.0, 365), "200", None, "neighbourhood"),  # secret → buurt
+        ("none", None, "unknown", "no_statistics", "neighbourhood"),
+    ],
+)
+async def test_comparison_fallbacks(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    house_type: str,
+    usage: tuple[float, int] | None,
+    state: str,
+    reason: str | None,
+    reference: str,
+) -> None:
+    """Secret house-type figures fall back to the neighbourhood average."""
+    hass.states.async_set("sensor.gas_meter", "1")
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        options={CONF_HOUSE_TYPE: house_type, CONF_GAS_ENTITY: "sensor.gas_meter"},
+    )
+    with patch(USAGE, return_value=usage):
+        await _setup(hass, mock_config_entry)
+    gas = hass.states.get("sensor.home_gas_use_compared_to_neighbourhood")
+    assert gas.state == state
+    assert gas.attributes["reason"] == reason
+    assert gas.attributes["reference"] == reference
+
+
+async def test_missing_meter_creates_repair_issue(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    issue_registry: ir.IssueRegistry,
+) -> None:
+    """A removed meter raises a repair issue; it goes away when fixed."""
+    mock_config_entry.add_to_hass(hass)
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry, options={CONF_GAS_ENTITY: "sensor.removed_meter"}
+    )
+    await _setup(hass, mock_config_entry)
+    issue_id = f"missing_gas_entity_{mock_config_entry.entry_id}"
+    assert issue_registry.async_get_issue(DOMAIN, issue_id)
+    gas = hass.states.get("sensor.home_gas_use_compared_to_neighbourhood")
+    assert gas.attributes["reason"] == "entity_missing"
+
+    hass.states.async_set("sensor.removed_meter", "1")
+    with patch(USAGE, return_value=(500.0, 365)):
+        await mock_config_entry.runtime_data.async_refresh()
+        await hass.async_block_till_done()
+    assert issue_registry.async_get_issue(DOMAIN, issue_id) is None
+    assert (
+        hass.states.get("sensor.home_gas_use_compared_to_neighbourhood").state == "76"
+    )
+
+    # Removing the entry also clears issues.
+    hass.states.async_remove("sensor.removed_meter")
+    await mock_config_entry.runtime_data.async_refresh()
+    assert issue_registry.async_get_issue(DOMAIN, issue_id)
+    assert await hass.config_entries.async_remove(mock_config_entry.entry_id)
+    assert issue_registry.async_get_issue(DOMAIN, issue_id) is None

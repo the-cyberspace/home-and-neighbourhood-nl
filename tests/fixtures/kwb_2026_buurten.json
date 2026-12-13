@@ -1,0 +1,25 @@
+{
+ "type": "FeatureCollection",
+ "timeStamp": "2026-12-13T13:49:22Z",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "bu_code": "BU05130100",
+    "bu_naam": "Nieuwe Markt e.o.",
+    "gm_code": "GM0513",
+    "gm_naam": "Gouda",
+    "jaar": "2026",
+    "jrgm": "2026GM0513",
+    "jrstatcode": "2026BU05130100",
+    "jrwk": "2026WK051301",
+    "water": "NEE",
+    "wk_code": "WK051301",
+    "wk_naam": "Binnenstad"
+   },
+   "geometry": null,
+   "id": "4e6cb0f8-0c4e-5a64-a0df-6d4d1d8045e2"
+  }
+ ],
+ "numberReturned": 1
+}

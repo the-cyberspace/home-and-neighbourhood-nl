@@ -1,0 +1,48 @@
+{
+ "type": "FeatureCollection",
+ "timeStamp": "2026-12-13T13:49:22Z",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "bronhouder_identificatie": "0513",
+    "bronhouder_naam": "Gouda",
+    "documentdatum": "2025-03-10",
+    "documentnummer": "D-2025-00024839",
+    "gebruiksdoel": "kantoorfunctie,bijeenkomstfunctie,overige gebruiksfunctie",
+    "geconstateerd": "N",
+    "hoofdadres_identificatie": "0513200000018629",
+    "hoofdadres_status": "Naamgeving uitgegeven",
+    "huisletter": null,
+    "huisnummer": 1,
+    "identificatie": "0513010013060645",
+    "openbare_ruimte_identificatie": "0513300000004708",
+    "openbare_ruimte_naam": "Markt",
+    "openbare_ruimte_naam_kort": null,
+    "openbare_ruimte_status": "Naamgeving uitgegeven",
+    "oppervlakte": 1311,
+    "pand.href": [
+     "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/pand/items/3ee9879c-14ac-5e70-acf9-e9b4574b464c"
+    ],
+    "postcode": "2801JG",
+    "provincie_afkorting": "ZH",
+    "provincie_naam": "Zuid-Holland",
+    "rdf_seealso": "http://bag.basisregistraties.overheid.nl/bag/id/verblijfsobject/0513010013060645",
+    "status": "Verbouwing verblijfsobject",
+    "toevoeging": null,
+    "woonplaats_identificatie": "1005",
+    "woonplaats_naam": "Gouda",
+    "woonplaats_status": "Woonplaats aangewezen"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.710473766836767,
+     52.011528203506394
+    ]
+   },
+   "id": "1f75a3da-e4ac-5b7c-8568-8eff1297f27d"
+  }
+ ],
+ "numberReturned": 1
+}

@@ -1,0 +1,168 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zoek je adres",
+        "description": "Gegevens over je woning en buurt uit Nederlandse open data (BAG, CBS, PDOK, 3DBAG).",
+        "data": {
+          "address": "Adres"
+        },
+        "data_description": {
+          "address": "Straat en huisnummer met plaats, of postcode en huisnummer. Het adres gaat alleen naar PDOK (Kadaster) om het op te zoeken."
+        }
+      },
+      "reconfigure": {
+        "title": "Adres wijzigen",
+        "data": {
+          "address": "Adres"
+        },
+        "data_description": {
+          "address": "Straat en huisnummer met plaats, of postcode en huisnummer. Het adres gaat alleen naar PDOK (Kadaster) om het op te zoeken."
+        }
+      },
+      "pick": {
+        "title": "Kies het adres",
+        "data": {
+          "address_id": "Adres"
+        },
+        "data_description": {
+          "address_id": "Resultaten van de adreszoeker van PDOK."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "PDOK is niet bereikbaar. Probeer het later opnieuw.",
+      "no_results": "Geen adres gevonden. Controleer de spelling of probeer postcode en huisnummer.",
+      "too_short": "Vul minstens 3 tekens in.",
+      "unusable_address": "Bij dit adres hoort geen bruikbaar BAG-object."
+    },
+    "abort": {
+      "already_configured": "Dit adres is al ingesteld.",
+      "reconfigure_successful": "Het adres is gewijzigd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties",
+        "description": "Je eigen verbruik wordt alleen uit de statistieken van Home Assistant gelezen en nergens naartoe gestuurd.",
+        "data": {
+          "house_type": "Woningtype",
+          "gas_entity": "Gasmeter",
+          "electricity_entity": "Stroommeter (afname van het net)",
+          "use_3dbag": "Dakhoogtes uit 3DBAG"
+        },
+        "data_description": {
+          "house_type": "Voegt het buurtgemiddelde voor dit woningtype toe en gebruikt dat in de vergelijking.",
+          "gas_entity": "Totaal gasverbruik in m³ (met langetermijnstatistieken). Leeg laten om de vergelijking over te slaan.",
+          "electricity_entity": "Totale afname van het net in kWh. CBS vergelijkt de levering door het net.",
+          "use_3dbag": "Eén extra verzoek per maand naar api.3dbag.nl (TU Delft / 3DGI)."
+        }
+      }
+    }
+  },
+  "selector": {
+    "house_type": {
+      "options": {
+        "none": "Niet ingesteld",
+        "terraced": "Tussenwoning",
+        "corner": "Hoekwoning",
+        "semi_detached": "Twee-onder-een-kap",
+        "detached": "Vrijstaande woning",
+        "apartment": "Appartement"
+      }
+    }
+  },
+  "device": {
+    "home": {
+      "name": "Woning"
+    },
+    "neighbourhood": {
+      "name": "Buurt"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "build_year": {
+        "name": "Bouwjaar"
+      },
+      "floor_area": {
+        "name": "Gebruiksoppervlakte"
+      },
+      "intended_use": {
+        "name": "Gebruiksdoel"
+      },
+      "ridge_height": {
+        "name": "Nokhoogte"
+      },
+      "roof_height_median": {
+        "name": "Mediane dakhoogte"
+      },
+      "roof_area": {
+        "name": "Dakoppervlak"
+      },
+      "neighbourhood": {
+        "name": "Buurtnaam"
+      },
+      "gas_average": {
+        "name": "Gemiddeld gasverbruik per woning"
+      },
+      "electricity_average": {
+        "name": "Gemiddeld stroomverbruik per woning"
+      },
+      "gas_house_type": {
+        "name": "Gemiddeld gasverbruik eigen woningtype"
+      },
+      "electricity_house_type": {
+        "name": "Gemiddeld stroomverbruik eigen woningtype"
+      },
+      "residents": {
+        "name": "Inwoners"
+      },
+      "dwellings": {
+        "name": "Woningen"
+      },
+      "households": {
+        "name": "Huishoudens"
+      },
+      "household_size": {
+        "name": "Gemiddelde huishoudensgrootte"
+      },
+      "home_value": {
+        "name": "Gemiddelde WOZ-waarde"
+      },
+      "solar_share": {
+        "name": "Woningen met zonnestroom"
+      },
+      "gas_free_share": {
+        "name": "Aardgasvrije woningen"
+      },
+      "owner_occupied_share": {
+        "name": "Koopwoningen"
+      },
+      "density": {
+        "name": "Bevolkingsdichtheid"
+      },
+      "data_fetched": {
+        "name": "Open data opgehaald"
+      },
+      "gas_comparison": {
+        "name": "Gasverbruik t.o.v. buurt"
+      },
+      "electricity_comparison": {
+        "name": "Stroomverbruik t.o.v. buurt"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Open data ophalen mislukt: {error}"
+    }
+  },
+  "issues": {
+    "missing_entity": {
+      "title": "Meter voor de vergelijking niet gevonden",
+      "description": "De entiteit {entity_id} die je voor de buurtvergelijking hebt gekozen bestaat niet meer. Kies een andere meter in de opties van Huis & buurt NL, of maak het veld leeg."
+    }
+  }
+}

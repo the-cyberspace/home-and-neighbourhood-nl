@@ -1,0 +1,75 @@
+{
+  "entity": {
+    "sensor": {
+      "build_year": {
+        "default": "mdi:calendar-clock"
+      },
+      "floor_area": {
+        "default": "mdi:floor-plan"
+      },
+      "intended_use": {
+        "default": "mdi:home-city-outline"
+      },
+      "ridge_height": {
+        "default": "mdi:home-roof"
+      },
+      "roof_height_median": {
+        "default": "mdi:arrow-expand-vertical"
+      },
+      "roof_area": {
+        "default": "mdi:solar-panel-large"
+      },
+      "neighbourhood": {
+        "default": "mdi:map-marker-radius"
+      },
+      "gas_average": {
+        "default": "mdi:fire"
+      },
+      "electricity_average": {
+        "default": "mdi:flash"
+      },
+      "gas_house_type": {
+        "default": "mdi:fire"
+      },
+      "electricity_house_type": {
+        "default": "mdi:flash"
+      },
+      "residents": {
+        "default": "mdi:account-group"
+      },
+      "dwellings": {
+        "default": "mdi:home-group"
+      },
+      "households": {
+        "default": "mdi:account-multiple"
+      },
+      "household_size": {
+        "default": "mdi:account-multiple-outline"
+      },
+      "home_value": {
+        "default": "mdi:currency-eur"
+      },
+      "solar_share": {
+        "default": "mdi:solar-power-variant"
+      },
+      "gas_free_share": {
+        "default": "mdi:fire-off"
+      },
+      "owner_occupied_share": {
+        "default": "mdi:key-chain"
+      },
+      "density": {
+        "default": "mdi:account-group-outline"
+      },
+      "data_fetched": {
+        "default": "mdi:cloud-download-outline"
+      },
+      "gas_comparison": {
+        "default": "mdi:scale-balance"
+      },
+      "electricity_comparison": {
+        "default": "mdi:scale-balance"
+      }
+    }
+  }
+}

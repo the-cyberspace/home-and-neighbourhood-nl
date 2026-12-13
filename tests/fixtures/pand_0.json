@@ -1,0 +1,77 @@
+{
+ "type": "Feature",
+ "properties": {
+  "aantal_verblijfsobjecten": 1,
+  "bouwjaar": 1459,
+  "documentdatum": "2014-02-07",
+  "documentnummer": "2013127890/BAGBGT",
+  "gebruiksdoel": "bijeenkomstfunctie,kantoorfunctie,overige gebruiksfunctie",
+  "geconstateerd": "N",
+  "identificatie": "0513100011122752",
+  "rdf_seealso": "http://bag.basisregistraties.overheid.nl/bag/id/pand/0513100011122752",
+  "status": "Pand in gebruik",
+  "verblijfsobject.href": [
+   "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/verblijfsobject/items/1f75a3da-e4ac-5b7c-8568-8eff1297f27d"
+  ]
+ },
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     4.710384237330304,
+     52.01152376985008
+    ],
+    [
+     4.710369650576195,
+     52.01149522869378
+    ],
+    [
+     4.710527122513592,
+     52.011464530755475
+    ],
+    [
+     4.7105421669749035,
+     52.01149267004476
+    ],
+    [
+     4.71054508890623,
+     52.011492093605625
+    ],
+    [
+     4.710694292700466,
+     52.0117804902027
+    ],
+    [
+     4.710673210596681,
+     52.0117846655034
+    ],
+    [
+     4.710699170119502,
+     52.0118327588368
+    ],
+    [
+     4.710573990178468,
+     52.01185768330916
+    ],
+    [
+     4.7105498883982655,
+     52.01180907929877
+    ],
+    [
+     4.710528937759615,
+     52.011813228364204
+    ],
+    [
+     4.710381315394858,
+     52.01152434628522
+    ],
+    [
+     4.710384237330304,
+     52.01152376985008
+    ]
+   ]
+  ]
+ },
+ "id": "3ee9879c-14ac-5e70-acf9-e9b4574b464c"
+}
