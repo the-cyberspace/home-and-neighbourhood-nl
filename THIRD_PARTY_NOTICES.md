@@ -38,5 +38,5 @@ as above: Bron: CBS, Kadaster/PDOK; © 3DBAG by tudelft3d and 3DGI.
 
 ## Brand images
 
-`custom_components/huis_en_buurt/brand/icon*.png` were drawn for this project (simple shapes) and are covered by the
-MIT licence.
+`custom_components/huis_en_buurt/brand/*icon*.png` and their SVG sources in `assets/` were drawn for this project
+(simple shapes) and are covered by the MIT licence.

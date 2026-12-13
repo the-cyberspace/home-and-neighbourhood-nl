@@ -1,5 +1,10 @@
 # Huis & buurt NL
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/huis_en_buurt/brand/dark_icon.png">
+  <img src="custom_components/huis_en_buurt/brand/icon.png" alt="Huis & buurt NL icon: a house next to a grid of neighbourhood blocks" width="96">
+</picture>
+
 A Home Assistant integration that shows **facts about your home and your neighbourhood** from Dutch open data:
 
 - **Your home (BAG, 3DBAG):** build year, floor area and intended use of the address, plus the ridge height, the
@@ -90,6 +95,9 @@ Screenshots from a clean Home Assistant 2026.12 test instance, with public demo 
 *The integration page, with the integration's own icon.*
 
 ## Installation
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=huis-en-buurt-nl&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=huis_en_buurt)
 
 ### Home Assistant Marketplace
 

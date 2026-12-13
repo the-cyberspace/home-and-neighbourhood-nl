@@ -7,7 +7,7 @@ rules:
     status: exempt
     comment: The integration has no actions.
   appropriate-polling: done  # daily local wake-up, open data at most every 30 days
-  brands: done  # brand/icon.png + icon@2x.png
+  brands: done  # brand/icon.png, icon@2x.png + dark_ variants
   common-modules: done  # coordinator.py, entity.py
   config-flow: done
   config-flow-test-coverage: done

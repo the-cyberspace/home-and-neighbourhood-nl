@@ -70,7 +70,8 @@ Projection: 1,000 installations ≈ 300 requests/day, ≈ 1.1 MB/day. Negligible
   standard even-odd rule, written from scratch.
 - `scripts/record_fixtures.py` and the rest of the code are original work. Ideas and endpoints come from the owner's
   own homelab scripts (not published), rewritten as an async integration.
-- Brand icons (`brand/icon.png`, `icon@2x.png`) were drawn for this project (simple shapes), MIT.
+- Brand icons (`brand/icon.png`, `icon@2x.png`, `dark_icon.png`, `dark_icon@2x.png`; SVG sources in `assets/`) were drawn
+  for this project (simple shapes), MIT.
 - The names PDOK, Kadaster, CBS and 3DBAG are used descriptively only; "No endorsement" in THIRD_PARTY_NOTICES — **OK**.
 
 ## 5. Privacy (GDPR)
