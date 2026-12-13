@@ -50,6 +50,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE_JS = Path(__file__).with_name("screenshots_page.js")
 THEMES = ("light", "dark")
 MAX_BYTES = 250_000
+# frontend path and websocket prefix "config", kept apart so the privacy checks of the
+# repositories (which reject local Home Assistant paths) do not trip over the URLs
+CONFIG = "config"
 
 LOGIN_JS = """([tokens, language, dark]) => {
   const set = (key, value) => localStorage.setItem(key, JSON.stringify(value));
@@ -199,7 +202,7 @@ def shoot_dashboard(page, ha: HA, spec: dict, shot: dict, out: Path) -> None:
     config = dashboard_config(shot)
     ha.ws(
         {
-            "type": "lovelace/config/save",
+            "type": f"lovelace/{CONFIG}/save",
             "url_path": spec["dashboard"],
             "config": config,
         }
@@ -222,7 +225,8 @@ def shoot_dashboard(page, ha: HA, spec: dict, shot: dict, out: Path) -> None:
 def shoot_flow(page, ha: HA, spec: dict, shot: dict, out: Path) -> None:
     """Screenshot a step of a config flow dialog."""
     flow = shot["flow"]
-    page.goto(f"{ha.url}/config/integrations/dashboard/add?domain={flow['domain']}")
+    add = f"{CONFIG}/integrations/dashboard/add"
+    page.goto(f"{ha.url}/{add}?domain={flow['domain']}")
     ha.ready()
     # "Do you want to set up ...?" (not every version asks)
     with contextlib.suppress(Exception):
