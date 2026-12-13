@@ -250,6 +250,45 @@ def shoot_flow(page, ha: HA, spec: dict, shot: dict, out: Path) -> None:
     page.screenshot(path=str(out), clip=box, animations="disabled", caret="hide")
 
 
+def shoot_page(page, ha: HA, spec: dict, shot: dict, out: Path) -> None:
+    """Screenshot a frontend page, for example the integration page with its icon."""
+    page.goto(f"{ha.url}/{shot['path']}")
+    ha.ready()
+    page.evaluate("document.fonts.ready")
+    page.wait_for_timeout(int(shot.get("wait", 4) * 1000))
+    box = page.evaluate(
+        "(a) => window.__preparePage(...a)",
+        [spec["width"], shot.get("selector", ""), shot.get("max_height", 900)],
+    )
+    page.mouse.move(1, 1)
+    page.wait_for_timeout(800)
+    page.screenshot(path=str(out), clip=box, animations="disabled", caret="hide")
+
+
+def shoot_editor(page, ha: HA, spec: dict, shot: dict, out: Path) -> None:
+    """Screenshot the visual editor of a card, opened from an edited dashboard."""
+    view = {"title": "Shot", "path": "shot", "cards": [shot["card"]]}
+    ha.ws(
+        {
+            "type": f"lovelace/{CONFIG}/save",
+            "url_path": spec["dashboard"],
+            "config": {"views": [view]},
+        }
+    )
+    page.goto(f"{ha.url}/{spec['dashboard']}/shot?edit=1")
+    ha.ready()
+    page.wait_for_function("() => window.__openCardEditor()", timeout=60000)
+    page.wait_for_function(
+        "() => window.__deep('hui-dialog-edit-card')?.shadowRoot", timeout=30000
+    )
+    page.evaluate("document.fonts.ready")
+    page.wait_for_timeout(int(shot.get("wait", 6) * 1000))
+    box = page.evaluate("(m) => window.__prepareDialog(m)", spec["margin"])
+    page.mouse.move(1, 1)
+    page.wait_for_timeout(800)
+    page.screenshot(path=str(out), clip=box, animations="disabled", caret="hide")
+
+
 def shoot_html(page, spec: dict, shot: dict, out: Path, theme: str) -> None:
     """Screenshot a local HTML page (for example a diagram)."""
     src = (ROOT / shot["html"]).resolve()
@@ -298,7 +337,7 @@ def run(spec: dict, only: list[str]) -> None:
                 lang = shot.get("language", spec["language"])
                 ctx = browser.new_context(
                     viewport={
-                        "width": spec["width"] + 200,
+                        "width": spec["width"] + (0 if kind == "page" else 200),
                         "height": shot.get("height", 1400),
                     },
                     device_scale_factor=spec["scale"],
@@ -326,7 +365,11 @@ def run(spec: dict, only: list[str]) -> None:
                     if not set_up:
                         ensure_setup(ha, spec, token)
                         set_up = True
-                    shoot = shoot_flow if kind == "flow" else shoot_dashboard
+                    shoot = {
+                        "flow": shoot_flow,
+                        "page": shoot_page,
+                        "editor": shoot_editor,
+                    }.get(kind, shoot_dashboard)
                     shoot(page, ha, spec, shot, out)
                 size = optimize(out)
                 note = f"  page errors: {errors}" if errors else ""

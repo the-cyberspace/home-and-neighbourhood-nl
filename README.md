@@ -78,6 +78,17 @@ cards:
 
 The comparison row needs a gas meter in the options, the "terraced house" row a house type.
 
+## How it looks in Home Assistant
+
+Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
+  <img alt="The Huis & buurt NL integration page in Home Assistant with its icon and one entry for the public demo address in Gouda" src="docs/images/integration-page-light.png" width="720">
+</picture>
+
+*The integration page, with the integration's own icon.*
+
 ## Installation
 
 ### Home Assistant Marketplace

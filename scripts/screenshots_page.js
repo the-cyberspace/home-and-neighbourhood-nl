@@ -94,3 +94,31 @@ window.__prepareDialog = (margin) => {
   const r = boxes[boxes.length - 1];
   return { x: r.x - margin, y: r.y - margin, width: r.width + 2 * margin, height: r.height + 2 * margin };
 };
+
+// a whole frontend page at the window width; optional selector = only that element. Returns the area to capture.
+window.__preparePage = (width, selector, maxHeight) => {
+  let active = document.activeElement;
+  while (active && active.shadowRoot && active.shadowRoot.activeElement) active = active.shadowRoot.activeElement;
+  if (active && active.blur) active.blur();
+  if (selector) {
+    const r = window.__deep(selector).getBoundingClientRect();
+    return { x: r.x, y: r.y, width: r.width, height: Math.min(r.height, maxHeight) };
+  }
+  // up to the bottom of the last card on the page plus the usual margin, so there is no empty space below
+  const bottoms = window.__deepAll("ha-card").map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0).map((r) => r.bottom);
+  const bottom = bottoms.length ? Math.max(...bottoms) + 32 : document.documentElement.scrollHeight;
+  return { x: 0, y: 0, width, height: Math.min(bottom, maxHeight) };
+};
+
+// in edit mode: open the visual editor of the first card (returns false until the edit button exists)
+window.__openCardEditor = () => {
+  if (window.__deep("hui-dialog-edit-card")) return true;
+  const options = window.__deep("hui-card-options");
+  const wrapper = window.__deep("hui-card-edit-mode");
+  const target = options || wrapper;
+  if (!target) return false;
+  const root = target.shadowRoot || target;
+  const button = [...root.querySelectorAll("ha-button, mwc-button, ha-icon-button, .edit-overlay, [role=button]")][0];
+  (button || target).click();
+  return false;
+};
