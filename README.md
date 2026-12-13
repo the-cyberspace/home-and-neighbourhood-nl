@@ -21,7 +21,17 @@ It only works for addresses in the Netherlands. No account, no API key, no cloud
 - Compare your own gas use with similar homes in your neighbourhood (100 % = average for your house type).
 - Get a notification when your yearly gas use is clearly above the neighbourhood average.
 
-![Two Home Assistant entities cards: "My home" with build year 1459, floor area 1,311 m², ridge height 21.9 m, roof area 824 m² and gas use 74 % of similar homes; "My neighbourhood" with neighbourhood Nieuwe Markt e.o., 1460 residents, average WOZ value €279,000, 5 % homes with solar panels and average gas and electricity use](docs/images/example-cards.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-and-neighbourhood-dark.png">
+  <img alt="Two entities cards for a public demo address (Markt 1, Gouda): the building with build year, floor area, ridge height and roof area, and the neighbourhood with residents, homes, average WOZ value, solar panels, gas-free homes and average energy use" src="docs/images/home-and-neighbourhood-light.png">
+</picture>
+
+Setup: search for the address, then pick the right match from the PDOK results.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-pick-address-dark.png">
+  <img alt="Setup dialog: after searching for an address, pick the right one from the list of matches from PDOK" src="docs/images/setup-pick-address-light.png" width="480">
+</picture>
 
 *Demo for a public building (Markt 1, Gouda: the old town hall) in a test installation; the 74 % uses imported demo
 statistics. Bron: CBS, Kadaster/PDOK; roof data © 3DBAG by tudelft3d and 3DGI.*

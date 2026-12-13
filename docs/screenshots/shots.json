@@ -1,0 +1,38 @@
+{
+  "shots": [
+    {
+      "name": "home-and-neighbourhood",
+      "alt": "Two entities cards for a public demo address (Markt 1, Gouda): the building with build year, floor area, ridge height and roof area, and the neighbourhood with residents, homes, average WOZ value, solar panels, gas-free homes and average energy use",
+      "wait": 5,
+      "columns": 2,
+      "cards": [
+        {"type": "entities", "title": "My home", "entities": [
+          {"entity": "sensor.home_build_year", "name": "Build year"},
+          {"entity": "sensor.home_floor_area", "name": "Floor area"},
+          {"entity": "sensor.home_ridge_height", "name": "Ridge height"},
+          {"entity": "sensor.home_roof_area", "name": "Roof area"},
+          {"type": "section"},
+          {"type": "attribute", "entity": "sensor.home_ridge_height", "attribute": "attribution", "name": "Source", "icon": "mdi:information-outline"}
+        ]},
+        {"type": "entities", "title": "My neighbourhood", "entities": [
+          {"entity": "sensor.neighbourhood_neighbourhood_name", "name": "Neighbourhood"},
+          {"entity": "sensor.neighbourhood_residents", "name": "Residents"},
+          {"entity": "sensor.neighbourhood_average_home_value_woz", "name": "Average WOZ value"},
+          {"entity": "sensor.neighbourhood_homes_with_solar_panels", "name": "Homes with solar panels"},
+          {"entity": "sensor.neighbourhood_average_gas_use_per_home", "name": "Gas per home"},
+          {"entity": "sensor.neighbourhood_average_electricity_use_per_home", "name": "Electricity per home"},
+          {"type": "section"},
+          {"type": "attribute", "entity": "sensor.neighbourhood_residents", "attribute": "attribution", "name": "Source", "icon": "mdi:information-outline"}
+        ]}
+      ]
+    },
+    {
+      "name": "setup-pick-address",
+      "kind": "flow",
+      "alt": "Setup dialog: after searching for an address, pick the right one from the list of matches from PDOK",
+      "flow": {"domain": "huis_en_buurt", "actions": [
+        {"data": {"address": "Markt 1 Gouda"}, "submit": true, "wait": 6}
+      ]}
+    }
+  ]
+}
