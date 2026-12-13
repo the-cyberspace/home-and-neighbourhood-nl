@@ -235,8 +235,9 @@ See [docs/data-usage.md](docs/data-usage.md).
   one.
 - **A sensor is unknown:** CBS keeps the value secret or has not published it; check the `year` attributes.
 - **Comparison is unknown:** see its `reason` attribute: `no_statistics` (the meter has no long-term statistics),
-  `not_enough_history` (less than 330 days), `no_reference` (no neighbourhood figure), `entity_missing` (the meter was
-  removed; a repair issue explains how to fix it).
+  `not_enough_history` (less than 330 days), `no_reference` (no neighbourhood figure), `entity_not_ready` (Home Assistant is still
+  starting or the meter has not loaded yet; the comparison is redone as soon as it has), `entity_missing` (the meter
+  was removed or disabled; a repair issue explains how to fix it).
 - Diagnostics: **Settings → Devices & services → Huis & buurt NL → ⋮ → Download diagnostics** (address and figures
   are redacted).
 

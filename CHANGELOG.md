@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 (2026-12-13)
+
+- Fix: no more false "meter not found" repair issues after a Home Assistant restart. While Home Assistant starts, or
+  while a meter is in the entity registry but its integration has not loaded yet, the comparison waits (reason
+  `entity_not_ready`) and is redone as soon as the meter has a state or Home Assistant has started. This uses the
+  cached open data, so no extra requests are made. A repair issue is only raised after the start, when the meter is
+  not in the entity registry (or is disabled there); it clears by itself when the meter comes back.
+- Tests for a meter that is not loaded yet at startup, a meter that is really gone or disabled, and a meter that
+  appears later.
+
 ## 0.1.1 (2026-12-13)
 
 - Translations: French and German added; English and Dutch reviewed (clearer option descriptions, "end-of-terrace

@@ -4,8 +4,12 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from homeassistant.const import ATTR_ATTRIBUTION, ATTR_UNIT_OF_MEASUREMENT
-from homeassistant.core import HomeAssistant
+from homeassistant.const import (
+    ATTR_ATTRIBUTION,
+    ATTR_UNIT_OF_MEASUREMENT,
+    EVENT_HOMEASSISTANT_STARTED,
+)
+from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.helpers import (
     device_registry as dr,
     entity_registry as er,
@@ -223,3 +227,162 @@ async def test_missing_meter_creates_repair_issue(
     assert issue_registry.async_get_issue(DOMAIN, issue_id)
     assert await hass.config_entries.async_remove(mock_config_entry.entry_id)
     assert issue_registry.async_get_issue(DOMAIN, issue_id) is None
+
+
+GAS = "sensor.home_gas_use_compared_to_neighbourhood"
+
+
+async def test_startup_meter_not_loaded_yet(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    issue_registry: ir.IssueRegistry,
+) -> None:
+    """While HA starts, a meter without a state is not a repair issue.
+
+    The comparison is redone (from the cached open data, without requests)
+    as soon as the meter gets its state.
+    """
+    hass.set_state(CoreState.starting)
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        options={
+            CONF_GAS_ENTITY: "sensor.gas_meter",
+            CONF_ELECTRICITY_ENTITY: "sensor.grid_import",
+        },
+    )
+    await _setup(hass, mock_config_entry)
+    assert len(issue_registry.issues) == 0
+    assert hass.states.get(GAS).attributes["reason"] == "entity_not_ready"
+    calls = open_data.call_count
+
+    with patch(USAGE, return_value=(500.0, 365)):
+        hass.states.async_set("sensor.gas_meter", "1000")
+        await hass.async_block_till_done()
+    gas = hass.states.get(GAS)
+    assert gas.state == "76"  # 500 / 660
+    assert gas.attributes["reason"] is None
+    elec = hass.states.get("sensor.home_electricity_use_compared_to_neighbourhood")
+    assert elec.attributes["reason"] == "entity_not_ready"
+    assert len(issue_registry.issues) == 0
+    assert open_data.call_count == calls
+
+    # Started, and the electricity meter is still nowhere: now it is an issue.
+    with patch(USAGE, return_value=(500.0, 365)):
+        hass.set_state(CoreState.running)
+        hass.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+        await hass.async_block_till_done()
+    issue_id = f"missing_electricity_entity_{mock_config_entry.entry_id}"
+    assert issue_registry.async_get_issue(DOMAIN, issue_id)
+    assert set(issue_registry.issues) == {(DOMAIN, issue_id)}
+    elec = hass.states.get("sensor.home_electricity_use_compared_to_neighbourhood")
+    assert elec.attributes["reason"] == "entity_missing"
+    assert hass.states.get(GAS).state == "76"
+    assert open_data.call_count == calls
+
+
+async def test_registered_meter_without_state_later_appears(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    issue_registry: ir.IssueRegistry,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """A registered meter whose integration has not loaded yet: wait for it."""
+    entity_registry.async_get_or_create(
+        "sensor", "p1_monitor", "gas", suggested_object_id="gas_meter"
+    )
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry, options={CONF_GAS_ENTITY: "sensor.gas_meter"}
+    )
+    await _setup(hass, mock_config_entry)
+    assert len(issue_registry.issues) == 0
+    assert hass.states.get(GAS).attributes["reason"] == "entity_not_ready"
+    calls = open_data.call_count
+
+    with patch(USAGE, return_value=(990.0, 365)):
+        hass.states.async_set("sensor.gas_meter", "1000")
+        await hass.async_block_till_done()
+    assert hass.states.get(GAS).state == "150"
+    assert len(issue_registry.issues) == 0
+    assert open_data.call_count == calls
+
+
+async def test_meter_really_gone_and_disabled(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    issue_registry: ir.IssueRegistry,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """After the start, an unknown or disabled meter is a repair issue.
+
+    It clears by itself when the meter comes back.
+    """
+    entity_registry.async_get_or_create(
+        "sensor",
+        "p1_monitor",
+        "power",
+        suggested_object_id="grid_import",
+        disabled_by=er.RegistryEntryDisabler.USER,
+    )
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        options={
+            CONF_GAS_ENTITY: "sensor.removed_meter",
+            CONF_ELECTRICITY_ENTITY: "sensor.grid_import",
+        },
+    )
+    await _setup(hass, mock_config_entry)
+    entry_id = mock_config_entry.entry_id
+    assert set(issue_registry.issues) == {
+        (DOMAIN, f"missing_gas_entity_{entry_id}"),
+        (DOMAIN, f"missing_electricity_entity_{entry_id}"),
+    }
+    assert hass.states.get(GAS).attributes["reason"] == "entity_missing"
+
+    with patch(USAGE, return_value=(500.0, 365)):
+        hass.states.async_set("sensor.removed_meter", "1")
+        await hass.async_block_till_done()
+    assert set(issue_registry.issues) == {
+        (DOMAIN, f"missing_electricity_entity_{entry_id}"),
+    }
+    assert hass.states.get(GAS).state == "76"
+
+
+async def test_unload_while_waiting_for_start(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Unloading during the start removes the pending listeners."""
+    hass.set_state(CoreState.starting)
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry, options={CONF_GAS_ENTITY: "sensor.gas_meter"}
+    )
+    await _setup(hass, mock_config_entry)
+    coordinator = mock_config_entry.runtime_data
+    assert coordinator._waiting
+    assert coordinator._started_unsub is not None
+    assert await hass.config_entries.async_unload(mock_config_entry.entry_id)
+    assert not coordinator._waiting
+    assert coordinator._started_unsub is None
+    hass.set_state(CoreState.running)
+
+
+async def test_recompute_before_first_data(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """A recompute without data yet does nothing."""
+    mock_config_entry.add_to_hass(hass)
+    await _setup(hass, mock_config_entry)
+    coordinator = mock_config_entry.runtime_data
+    coordinator.data = None
+    await coordinator._async_recompute()
+    assert coordinator.data is None

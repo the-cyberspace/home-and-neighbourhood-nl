@@ -2,14 +2,23 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers import issue_registry as ir
+from homeassistant.core import (
+    CALLBACK_TYPE,
+    CoreState,
+    Event,
+    EventStateChangedData,
+    HomeAssistant,
+    callback,
+)
+from homeassistant.helpers import entity_registry as er, issue_registry as ir
+from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
@@ -83,6 +92,10 @@ class HuisEnBuurtCoordinator(DataUpdateCoordinator[HuisEnBuurtData]):
         self._remote: dict[str, Any] | None = None
         self._last_attempt: datetime | None = None
         self._failing = False
+        # Meters that had no state yet: one listener each, plus one for "started".
+        self._waiting: dict[str, CALLBACK_TYPE] = {}
+        self._started_unsub: CALLBACK_TYPE | None = None
+        entry.async_on_unload(self._async_stop_waiting)
 
     async def _async_setup(self) -> None:
         """Load the cached open data, so a restart does not download again."""
@@ -169,6 +182,22 @@ class HuisEnBuurtCoordinator(DataUpdateCoordinator[HuisEnBuurtData]):
         return data
 
     # ----- comparison with own consumption (local only) -------------------- #
+    def _issue_id(self, kind: str) -> str:
+        return f"missing_{kind}_entity_{self.config_entry.entry_id}"
+
+    def _entity_is_gone(self, entity_id: str) -> bool:
+        """Only a started Home Assistant can tell that a meter really is gone.
+
+        While Home Assistant starts, integrations are still adding their
+        entities, so a missing state means nothing yet. After the start an
+        entity without a state that is also not in the entity registry (or is
+        disabled there) will not come back by itself.
+        """
+        if self.hass.state is not CoreState.running:
+            return False
+        registry_entry = er.async_get(self.hass).async_get(entity_id)
+        return registry_entry is None or registry_entry.disabled
+
     async def _async_comparison(
         self, data: HuisEnBuurtData
     ) -> dict[str, dict[str, Any]]:
@@ -177,17 +206,18 @@ class HuisEnBuurtCoordinator(DataUpdateCoordinator[HuisEnBuurtData]):
         for kind, option in COMPARE_KINDS.items():
             entity_id = options.get(option)
             if not entity_id:
-                ir.async_delete_issue(
-                    self.hass,
-                    DOMAIN,
-                    f"missing_{kind}_entity_{self.config_entry.entry_id}",
-                )
+                ir.async_delete_issue(self.hass, DOMAIN, self._issue_id(kind))
                 continue
             if self.hass.states.get(entity_id) is None:
+                self._async_wait_for(entity_id)
+                if not self._entity_is_gone(entity_id):
+                    ir.async_delete_issue(self.hass, DOMAIN, self._issue_id(kind))
+                    out[kind] = {"reason": "entity_not_ready"}
+                    continue
                 ir.async_create_issue(
                     self.hass,
                     DOMAIN,
-                    f"missing_{kind}_entity_{self.config_entry.entry_id}",
+                    self._issue_id(kind),
                     is_fixable=False,
                     severity=ir.IssueSeverity.WARNING,
                     translation_key="missing_entity",
@@ -195,11 +225,59 @@ class HuisEnBuurtCoordinator(DataUpdateCoordinator[HuisEnBuurtData]):
                 )
                 out[kind] = {"reason": "entity_missing"}
                 continue
-            ir.async_delete_issue(
-                self.hass, DOMAIN, f"missing_{kind}_entity_{self.config_entry.entry_id}"
-            )
+            ir.async_delete_issue(self.hass, DOMAIN, self._issue_id(kind))
             out[kind] = await self._async_compare(kind, entity_id, data)
         return out
+
+    @callback
+    def _async_wait_for(self, entity_id: str) -> None:
+        """Recompute the comparison once the meter has a state or HA started."""
+        if entity_id not in self._waiting:
+
+            @callback
+            def _state_changed(event: Event[EventStateChangedData]) -> None:
+                if event.data["new_state"] is not None:
+                    self._async_schedule_recompute()
+
+            self._waiting[entity_id] = async_track_state_change_event(
+                self.hass, entity_id, _state_changed
+            )
+        if self._started_unsub is None and self.hass.state is not CoreState.running:
+            self._started_unsub = async_at_started(self.hass, self._async_started)
+
+    @callback
+    def _async_started(self, _hass: HomeAssistant) -> None:
+        self._started_unsub = None
+        self._async_schedule_recompute()
+
+    @callback
+    def _async_stop_waiting(self) -> None:
+        for unsub in self._waiting.values():
+            unsub()
+        self._waiting.clear()
+        if self._started_unsub is not None:
+            self._started_unsub()
+            self._started_unsub = None
+
+    @callback
+    def _async_schedule_recompute(self) -> None:
+        self.config_entry.async_create_task(
+            self.hass, self._async_recompute(), f"{DOMAIN} comparison"
+        )
+
+    async def _async_recompute(self) -> None:
+        """Redo only the local comparison with the cached open data.
+
+        No request goes out: the building and neighbourhood figures come from
+        the data the coordinator already has.
+        """
+        if self.data is None:
+            return
+        self._async_stop_waiting()
+        comparison = await self._async_comparison(self.data)
+        if comparison != self.data.comparison:
+            self.data = replace(self.data, comparison=comparison)
+            self.async_update_listeners()
 
     async def _async_compare(
         self, kind: str, entity_id: str, data: HuisEnBuurtData
