@@ -2,6 +2,7 @@
   "domain": "huis_en_buurt",
   "name": "Huis & buurt NL",
   "after_dependencies": ["recorder"],
+  "categories": ["energy", "productivity_information"],
   "codeowners": ["@the-cyberspace"],
   "config_flow": true,
   "documentation": "https://github.com/the-cyberspace/huis-en-buurt-nl",
@@ -9,5 +10,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/the-cyberspace/huis-en-buurt-nl/issues",
   "requirements": [],
-  "version": "0.1.2"
+  "version": "0.1.3"
 }

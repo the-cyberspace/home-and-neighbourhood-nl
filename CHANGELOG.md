@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (2026-12-13)
+
+- Manifest: `categories` set (`energy`, `productivity_information`), so the Marketplace and the integrations page can
+  group the integration. No functional changes.
+
 ## 0.1.2 (2026-12-13)
 
 - Fix: no more false "meter not found" repair issues after a Home Assistant restart. While Home Assistant starts, or
