@@ -313,6 +313,12 @@ The test fixtures were recorded from the live services for a public building (Ma
 with `scripts/record_fixtures.py`. CI runs hassfest, the Marketplace validation action (`hacs/action`, once the
 repository is public), ruff, mypy `--strict` and pytest (including the translation check).
 
+## Support this project
+
+⭐ If this project is useful to you, please give it a star on GitHub. It helps other Home Assistant users find it,
+and it keeps me motivated to keep improving it. Bug reports, ideas and pull requests are just as
+welcome: open an issue or a discussion.
+
 ## Licence
 
 The code is [MIT](LICENSE). The open data keeps its own licence, see [Data and attribution](#data-and-attribution).
