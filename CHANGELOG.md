@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README: status and statistics badges, the main screenshot and a short "See it in action" gallery at the top.
+  Documentation only.
+
 ## 0.1.4 (2026-12-13)
 
 - New icon in a light and a dark variant (`brand/icon.png`, `icon@2x.png`, `dark_icon.png`, `dark_icon@2x.png`),

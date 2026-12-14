@@ -5,6 +5,37 @@
   <img src="custom_components/huis_en_buurt/brand/icon.png" alt="Huis & buurt NL icon: a house next to a grid of neighbourhood blocks" width="96">
 </picture>
 
+<!-- Marketplace badge: change it to [![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=huis-en-buurt-nl&category=integration) once hacs/default pull request 16338 is merged. -->
+[![Marketplace: pending approval](https://img.shields.io/badge/Marketplace-pending%20approval-orange)](https://github.com/hacs/default/pull/16338)
+[![Latest release](https://img.shields.io/github/v/release/the-cyberspace/huis-en-buurt-nl?label=release)](https://github.com/the-cyberspace/huis-en-buurt-nl/releases/latest)
+[![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fhuis-en-buurt-nl%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/huis-en-buurt-nl/blob/main/hacs.json)
+[![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/huis-en-buurt-nl/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/huis-en-buurt-nl/actions/workflows/validate.yml)
+[![Licence](https://img.shields.io/github/license/the-cyberspace/huis-en-buurt-nl?label=licence)](https://github.com/the-cyberspace/huis-en-buurt-nl/blob/main/LICENSE)
+
+[![GitHub stars](https://img.shields.io/github/stars/the-cyberspace/huis-en-buurt-nl?style=flat&label=stars)](https://github.com/the-cyberspace/huis-en-buurt-nl/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/huis-en-buurt-nl?label=last%20commit)](https://github.com/the-cyberspace/huis-en-buurt-nl/commits/main)
+[![Open issues](https://img.shields.io/github/issues/the-cyberspace/huis-en-buurt-nl?label=open%20issues)](https://github.com/the-cyberspace/huis-en-buurt-nl/issues)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-and-neighbourhood-dark.png">
+  <img alt="Two entities cards for a public demo address (Markt 1, Gouda): the building with build year, floor area, ridge height and roof area, and the neighbourhood with residents, homes, average WOZ value, solar panels, gas-free homes and average energy use" src="docs/images/home-and-neighbourhood-light.png">
+</picture>
+
+*Demo for a public building (Markt 1, Gouda: the old town hall) in a test installation; the 74 % uses imported demo
+statistics. Bron: CBS, Kadaster/PDOK; roof data © 3DBAG by tudelft3d and 3DGI.*
+
+**See it in action.** Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations
+only. Setup: search for the address, then pick the right match from the PDOK results.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-pick-address-dark.png">
+  <img alt="Setup dialog: after searching for an address, pick the right one from the list of matches from PDOK" src="docs/images/setup-pick-address-light.png" width="270">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
+  <img alt="The Huis & buurt NL integration page in Home Assistant with its icon and one entry for the public demo address in Gouda" src="docs/images/integration-page-light.png" width="560">
+</picture>
+
 A Home Assistant integration that shows **facts about your home and your neighbourhood** from Dutch open data:
 
 - **Your home (BAG, 3DBAG):** build year, floor area and intended use of the address, plus the ridge height, the
@@ -46,22 +77,7 @@ Requires Home Assistant 2026.12 or newer.
 - Compare your own gas use with similar homes in your neighbourhood (100 % = average for your house type).
 - Get a notification when your yearly gas use is clearly above the neighbourhood average.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-and-neighbourhood-dark.png">
-  <img alt="Two entities cards for a public demo address (Markt 1, Gouda): the building with build year, floor area, ridge height and roof area, and the neighbourhood with residents, homes, average WOZ value, solar panels, gas-free homes and average energy use" src="docs/images/home-and-neighbourhood-light.png">
-</picture>
-
-Setup: search for the address, then pick the right match from the PDOK results.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-pick-address-dark.png">
-  <img alt="Setup dialog: after searching for an address, pick the right one from the list of matches from PDOK" src="docs/images/setup-pick-address-light.png" width="480">
-</picture>
-
-*Demo for a public building (Markt 1, Gouda: the old town hall) in a test installation; the 74 % uses imported demo
-statistics. Bron: CBS, Kadaster/PDOK; roof data © 3DBAG by tudelft3d and 3DGI.*
-
-Minimal example: the two cards above (entity IDs as created with an English user interface; check yours under
+Minimal example: the two cards at the top of this page (entity IDs as created with an English user interface; check yours under
 Settings → Entities):
 
 ```yaml
@@ -102,17 +118,6 @@ cards:
 ```
 
 The comparison row needs a gas meter in the options, the "terraced house" row a house type.
-
-## How it looks in Home Assistant
-
-Screenshots from a clean Home Assistant 2026.12 test instance, with public demo locations only.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
-  <img alt="The Huis & buurt NL integration page in Home Assistant with its icon and one entry for the public demo address in Gouda" src="docs/images/integration-page-light.png" width="720">
-</picture>
-
-*The integration page, with the integration's own icon.*
 
 ## Setup
 
