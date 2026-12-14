@@ -31,6 +31,10 @@ class HuisEnBuurtEntity(CoordinatorEntity[HuisEnBuurtCoordinator]):
             identifiers={(DOMAIN, f"{entry_id}_{device}")},
             entry_type=DeviceEntryType.SERVICE,
             translation_key=device,
+            # The device name carries the entry title (the town), as many core
+            # integrations do: "Gouda home" gives entity IDs such as
+            # sensor.gouda_home_build_year, unique per entry.
+            translation_placeholders={"location": coordinator.config_entry.title},
             manufacturer=manufacturer,
             model=model,
         )

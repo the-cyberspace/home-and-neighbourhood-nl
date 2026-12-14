@@ -75,6 +75,44 @@ def _year_attr(key: str) -> Callable[[HuisEnBuurtData], dict[str, Any]]:
     return lambda data: {"year": _nv(data, key).get("year")}
 
 
+# BAG "gebruiksdoel" codes (Kadaster, Catalogus BAG 2018) mapped to the
+# option keys of the intended use enum sensor.
+INTENDED_USES: dict[str, str] = {
+    "woonfunctie": "residential",
+    "bijeenkomstfunctie": "assembly",
+    "celfunctie": "detention",
+    "gezondheidszorgfunctie": "healthcare",
+    "industriefunctie": "industrial",
+    "kantoorfunctie": "office",
+    "logiesfunctie": "lodging",
+    "onderwijsfunctie": "education",
+    "sportfunctie": "sport",
+    "winkelfunctie": "retail",
+    "overige gebruiksfunctie": "other",
+}
+INTENDED_USE_MIXED = "mixed"
+INTENDED_USE_OPTIONS: list[str] = [*INTENDED_USES.values(), INTENDED_USE_MIXED]
+
+
+def _intended_uses(data: HuisEnBuurtData) -> list[str]:
+    """All intended uses of the address as option keys, in BAG order."""
+    raw = _b(data, "intended_use") or ""
+    keys: list[str] = []
+    for code in str(raw).split(","):
+        key = INTENDED_USES.get(code.strip().lower())
+        if key and key not in keys:
+            keys.append(key)
+    return keys
+
+
+def _intended_use(data: HuisEnBuurtData) -> str | None:
+    """One use gives that use; more than one gives "mixed"."""
+    keys = _intended_uses(data)
+    if not keys:
+        return None
+    return keys[0] if len(keys) == 1 else INTENDED_USE_MIXED
+
+
 def _home_value(data: HuisEnBuurtData) -> int | None:
     # CBS publishes the average WOZ value in thousands of euros.
     val = _n(data, "home_value")
@@ -131,7 +169,13 @@ HOME_SENSORS: tuple[HuisEnBuurtSensorDescription, ...] = (
         translation_key="intended_use",
         device="home",
         attribution=ATTR_BAG,
-        value_fn=lambda d: _b(d, "intended_use"),
+        device_class=SensorDeviceClass.ENUM,
+        options=INTENDED_USE_OPTIONS,
+        value_fn=_intended_use,
+        attrs_fn=lambda d: {
+            "uses": _intended_uses(d),
+            "bag_codes": _b(d, "intended_use"),
+        },
     ),
 )
 

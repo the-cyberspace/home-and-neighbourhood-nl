@@ -79,8 +79,8 @@ Requires Home Assistant 2026.12 or newer.
 - Compare your own gas use with similar homes in your neighbourhood (100 % = average for your house type).
 - Get a notification when your yearly gas use is clearly above the neighbourhood average.
 
-Minimal example: the two cards at the top of this page (entity IDs as created with an English user interface; check yours under
-Settings → Entities):
+Minimal example: the two cards at the top of this page, for an entry named "Gouda" (entity IDs as created with an
+English user interface; check yours under Settings → Entities):
 
 ```yaml
 type: grid
@@ -90,32 +90,32 @@ cards:
   - type: entities
     title: My home
     entities:
-      - entity: sensor.home_build_year
+      - entity: sensor.gouda_home_build_year
         name: Build year
-      - entity: sensor.home_floor_area
+      - entity: sensor.gouda_home_floor_area
         name: Floor area
-      - entity: sensor.home_ridge_height
+      - entity: sensor.gouda_home_ridge_height
         name: Ridge height
-      - entity: sensor.home_roof_area
+      - entity: sensor.gouda_home_roof_area
         name: Roof area
-      - entity: sensor.home_gas_use_compared_to_neighbourhood
+      - entity: sensor.gouda_home_gas_use_compared_to_neighbourhood
         name: My gas use vs. similar homes
   - type: entities
     title: My neighbourhood
     entities:
-      - entity: sensor.neighbourhood_neighbourhood_name
+      - entity: sensor.gouda_neighbourhood_name
         name: Neighbourhood
-      - entity: sensor.neighbourhood_residents
+      - entity: sensor.gouda_neighbourhood_residents
         name: Residents
-      - entity: sensor.neighbourhood_average_home_value_woz
+      - entity: sensor.gouda_neighbourhood_average_home_value_woz
         name: Average WOZ value
-      - entity: sensor.neighbourhood_homes_with_solar_panels
+      - entity: sensor.gouda_neighbourhood_homes_with_solar_panels
         name: Homes with solar panels
-      - entity: sensor.neighbourhood_average_gas_use_per_home
+      - entity: sensor.gouda_neighbourhood_average_gas_use_per_home
         name: Gas per home
-      - entity: sensor.neighbourhood_average_gas_use_for_my_house_type
+      - entity: sensor.gouda_neighbourhood_average_gas_use_for_my_house_type
         name: Gas per terraced house
-      - entity: sensor.neighbourhood_average_electricity_use_per_home
+      - entity: sensor.gouda_neighbourhood_average_electricity_use_per_home
         name: Electricity per home
 ```
 
@@ -147,7 +147,10 @@ Changing the address later: **⋮ → Reconfigure**.
 
 ## Entities
 
-Two service devices are created: **Home** and **Neighbourhood**. Every sensor has an `attribution` attribute.
+Two service devices are created per entry, named after the entry title (the town of the address): for example
+**Gouda home** and **Gouda neighbourhood**. With an English user interface this gives entity IDs such as
+`sensor.gouda_home_build_year` and `sensor.gouda_neighbourhood_name`, unique per entry. Rename the entry before you add
+it, or rename the devices later, to get other entity IDs. Every sensor has an `attribution` attribute.
 Neighbourhood figures carry a `year` attribute: CBS fills in figures over several years, so each figure comes from the
 newest edition that has a value (for example residents 2025, energy 2024, energy per house type 2023).
 
@@ -155,12 +158,12 @@ newest edition that has a value (for example residents 2025, energy 2024, energy
 |---|---|---|---|
 | Build year | Home | – | `bouwjaar` of the building (pand). Attributes: status, number of buildings of the address, units in the building. |
 | Floor area | Home | m² | `oppervlakte` of the verblijfsobject. |
-| Intended use | Home | – | `gebruiksdoel`, for example `woonfunctie`. |
+| Intended use | Home | – | Enum sensor from the BAG `gebruiksdoel`: `residential`, `assembly`, `detention`, `healthcare`, `industrial`, `office`, `lodging`, `education`, `sport`, `retail`, `other`, or `mixed` when the address has more than one use. Shown translated (for example *Residential*). Attributes: `uses` (all uses as the keys above) and `bag_codes` (the raw BAG codes). |
 | Ridge height | Home | m | 3DBAG ridge above ground level; for flat roofs the 70th percentile roof height (attribute `method`). Attributes: roof type, floors, point cloud and year. |
 | Median roof height | Home | m | Disabled by default. |
 | Roof area | Home | m² | Flat + slanted roof area (attributes). |
 | Gas / Electricity use compared to neighbourhood | Home | % | Only with a meter in the options. 100 % = equal to the reference. Attributes: own use, reference use, reference (house type or neighbourhood), reference year, days, reason when there is no value. |
-| Neighbourhood name | Neighbourhood | – | Attributes: CBS neighbourhood code, district code, municipality, edition. |
+| Name | Neighbourhood | – | The name of the CBS neighbourhood. Attributes: CBS neighbourhood code, district code, municipality, edition. |
 | Average gas use per home | Neighbourhood | m³ | Per year. Attributes: municipality average, averages per house type with year. |
 | Average electricity use per home | Neighbourhood | kWh | Supplied by the grid, per year. Attributes as above plus the average return to the grid. |
 | Average gas / electricity use for my house type | Neighbourhood | m³ / kWh | Only with a house type in the options. |
@@ -171,6 +174,20 @@ newest edition that has a value (for example residents 2025, energy 2024, energy
 | Open data fetched | Neighbourhood | timestamp | Diagnostic. |
 
 A value is *unknown* when CBS keeps it secret (small neighbourhoods, code −99997) or has not published it yet.
+
+### Upgrading from 0.1.x
+
+Version 0.2.0 names the devices after the entry title and gives the neighbourhood name sensor the short name *Name*.
+The unique IDs did not change, so Home Assistant keeps your existing entities, their history and your **existing entity
+IDs** (for example `sensor.home_build_year` stays `sensor.home_build_year`); dashboards and automations keep working.
+Only the displayed names change (for example *Gouda home Build year* instead of *Home Build year*), unless you renamed
+them yourself. New installations get the new entity IDs. If you want the new IDs on an existing installation, use
+**Settings → Devices & services → Huis & buurt NL → (each of the two devices) → ⋮ → Recreate entity IDs**, and update
+your dashboards and automations afterwards.
+
+*Intended use* now has readable states (`residential`, `office`, `mixed`, …) instead of the raw BAG codes. If an
+automation or template compared the state with a BAG code such as `woonfunctie`, compare with the new key instead, or
+use the `bag_codes` attribute.
 
 ## How the data is updated
 
@@ -188,7 +205,7 @@ A value is *unknown* when CBS keeps it secret (small neighbourhoods, code −999
   house type.
 - Use the ridge height and roof area when planning solar panels or a heat pump.
 
-Example automation (generic entity IDs; check yours under Settings → Entities):
+Example automation (entity IDs for an entry named "Gouda"; check yours under Settings → Entities):
 
 ```yaml
 automation:
@@ -200,7 +217,7 @@ automation:
       - condition: time
         weekday: [sun]
       - condition: numeric_state
-        entity_id: sensor.home_gas_use_compared_to_neighbourhood
+        entity_id: sensor.gouda_home_gas_use_compared_to_neighbourhood
         above: 110
     actions:
       - action: notify.notify
@@ -208,7 +225,7 @@ automation:
           title: "Gas use"
           message: >-
             Over the last year you used
-            {{ states('sensor.home_gas_use_compared_to_neighbourhood') }} % of the
+            {{ states('sensor.gouda_home_gas_use_compared_to_neighbourhood') }} % of the
             neighbourhood average for your house type.
 ```
 

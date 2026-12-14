@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-14)
+
+- Devices are named after the entry title (the town of the address), following the usual Home Assistant naming:
+  *Gouda home* and *Gouda neighbourhood* instead of *Home* and *Neighbourhood*. New installations get meaningful entity
+  IDs that are unique per entry, for example `sensor.gouda_home_build_year` instead of `sensor.home_build_year`.
+- The neighbourhood name sensor is now called *Name* on the neighbourhood device (no more "Neighbourhood Neighbourhood
+  name"); new entity ID `sensor.<town>_neighbourhood_name`.
+- *Intended use* is an enum sensor with readable, translated states (en/nl/de/fr): `residential`, `assembly`,
+  `detention`, `healthcare`, `industrial`, `office`, `lodging`, `education`, `sport`, `retail`, `other`, and `mixed`
+  for addresses with more than one use. New attributes `uses` (all uses) and `bag_codes` (the raw BAG codes).
+- **Upgrading:** the unique IDs did not change, so the entity registry keeps your entities, history and existing entity
+  IDs; Home Assistant does not rename them. Only the displayed names change. Automations that compared *Intended use*
+  with a raw BAG code (such as `woonfunctie`) must use the new state key or the `bag_codes` attribute. See "Upgrading
+  from 0.1.x" in the README.
+- Tests for the device names, kept entity IDs after an update, and the intended use states and translations.
 
 - README: status and statistics badges, the main screenshot and a short "See it in action" gallery at the top.
   Documentation only.

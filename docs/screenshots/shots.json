@@ -11,19 +11,19 @@
           "title": "My home",
           "entities": [
             {
-              "entity": "sensor.home_build_year",
+              "entity": "sensor.gouda_home_build_year",
               "name": "Build year"
             },
             {
-              "entity": "sensor.home_floor_area",
+              "entity": "sensor.gouda_home_floor_area",
               "name": "Floor area"
             },
             {
-              "entity": "sensor.home_ridge_height",
+              "entity": "sensor.gouda_home_ridge_height",
               "name": "Ridge height"
             },
             {
-              "entity": "sensor.home_roof_area",
+              "entity": "sensor.gouda_home_roof_area",
               "name": "Roof area"
             },
             {
@@ -31,7 +31,7 @@
             },
             {
               "type": "attribute",
-              "entity": "sensor.home_ridge_height",
+              "entity": "sensor.gouda_home_ridge_height",
               "attribute": "attribution",
               "name": "Source",
               "icon": "mdi:information-outline"
@@ -43,27 +43,27 @@
           "title": "My neighbourhood",
           "entities": [
             {
-              "entity": "sensor.neighbourhood_neighbourhood_name",
+              "entity": "sensor.gouda_neighbourhood_name",
               "name": "Neighbourhood"
             },
             {
-              "entity": "sensor.neighbourhood_residents",
+              "entity": "sensor.gouda_neighbourhood_residents",
               "name": "Residents"
             },
             {
-              "entity": "sensor.neighbourhood_average_home_value_woz",
+              "entity": "sensor.gouda_neighbourhood_average_home_value_woz",
               "name": "Average WOZ value"
             },
             {
-              "entity": "sensor.neighbourhood_homes_with_solar_panels",
+              "entity": "sensor.gouda_neighbourhood_homes_with_solar_panels",
               "name": "Homes with solar panels"
             },
             {
-              "entity": "sensor.neighbourhood_average_gas_use_per_home",
+              "entity": "sensor.gouda_neighbourhood_average_gas_use_per_home",
               "name": "Gas per home"
             },
             {
-              "entity": "sensor.neighbourhood_average_electricity_use_per_home",
+              "entity": "sensor.gouda_neighbourhood_average_electricity_use_per_home",
               "name": "Electricity per home"
             },
             {
@@ -71,7 +71,7 @@
             },
             {
               "type": "attribute",
-              "entity": "sensor.neighbourhood_residents",
+              "entity": "sensor.gouda_neighbourhood_residents",
               "attribute": "attribution",
               "name": "Source",
               "icon": "mdi:information-outline"

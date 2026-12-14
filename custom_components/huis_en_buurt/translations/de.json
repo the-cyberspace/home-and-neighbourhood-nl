@@ -75,10 +75,10 @@
   },
   "device": {
     "home": {
-      "name": "Zuhause"
+      "name": "Zuhause {location}"
     },
     "neighbourhood": {
-      "name": "Nachbarschaft"
+      "name": "Nachbarschaft {location}"
     }
   },
   "entity": {
@@ -90,7 +90,21 @@
         "name": "Nutzfläche"
       },
       "intended_use": {
-        "name": "Nutzungszweck"
+        "name": "Nutzungszweck",
+        "state": {
+          "residential": "Wohnen",
+          "assembly": "Versammlung",
+          "detention": "Haftanstalt",
+          "healthcare": "Gesundheitswesen",
+          "industrial": "Industrie",
+          "office": "Büro",
+          "lodging": "Beherbergung",
+          "education": "Bildung",
+          "sport": "Sport",
+          "retail": "Einzelhandel",
+          "other": "Sonstige Nutzung",
+          "mixed": "Gemischte Nutzung"
+        }
       },
       "ridge_height": {
         "name": "Firsthöhe"
@@ -102,7 +116,7 @@
         "name": "Dachfläche"
       },
       "neighbourhood": {
-        "name": "Name der Nachbarschaft"
+        "name": "Name"
       },
       "gas_average": {
         "name": "Durchschnittlicher Gasverbrauch pro Wohnung"

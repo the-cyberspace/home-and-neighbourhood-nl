@@ -75,10 +75,10 @@
   },
   "device": {
     "home": {
-      "name": "Logement"
+      "name": "Logement {location}"
     },
     "neighbourhood": {
-      "name": "Quartier"
+      "name": "Quartier {location}"
     }
   },
   "entity": {
@@ -90,7 +90,21 @@
         "name": "Surface utile"
       },
       "intended_use": {
-        "name": "Destination du bâtiment"
+        "name": "Destination du bâtiment",
+        "state": {
+          "residential": "Habitation",
+          "assembly": "Réunion",
+          "detention": "Détention",
+          "healthcare": "Santé",
+          "industrial": "Industrie",
+          "office": "Bureaux",
+          "lodging": "Hébergement",
+          "education": "Enseignement",
+          "sport": "Sport",
+          "retail": "Commerce",
+          "other": "Autre usage",
+          "mixed": "Usage mixte"
+        }
       },
       "ridge_height": {
         "name": "Hauteur au faîtage"
@@ -102,7 +116,7 @@
         "name": "Surface de toit"
       },
       "neighbourhood": {
-        "name": "Nom du quartier"
+        "name": "Nom"
       },
       "gas_average": {
         "name": "Consommation moyenne de gaz par logement"

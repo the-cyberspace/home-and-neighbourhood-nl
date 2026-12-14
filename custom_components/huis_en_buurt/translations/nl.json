@@ -75,10 +75,10 @@
   },
   "device": {
     "home": {
-      "name": "Woning"
+      "name": "Woning {location}"
     },
     "neighbourhood": {
-      "name": "Buurt"
+      "name": "Buurt {location}"
     }
   },
   "entity": {
@@ -90,7 +90,21 @@
         "name": "Gebruiksoppervlakte"
       },
       "intended_use": {
-        "name": "Gebruiksdoel"
+        "name": "Gebruiksdoel",
+        "state": {
+          "residential": "Wonen",
+          "assembly": "Bijeenkomst",
+          "detention": "Detentie",
+          "healthcare": "Gezondheidszorg",
+          "industrial": "Industrie",
+          "office": "Kantoor",
+          "lodging": "Logies",
+          "education": "Onderwijs",
+          "sport": "Sport",
+          "retail": "Winkel",
+          "other": "Overige gebruiksfunctie",
+          "mixed": "Gemengd gebruik"
+        }
       },
       "ridge_height": {
         "name": "Nokhoogte"
@@ -102,7 +116,7 @@
         "name": "Dakoppervlak"
       },
       "neighbourhood": {
-        "name": "Buurtnaam"
+        "name": "Naam"
       },
       "gas_average": {
         "name": "Gemiddeld gasverbruik per woning"

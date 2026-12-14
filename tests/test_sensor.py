@@ -50,26 +50,26 @@ async def test_home_and_neighbourhood_sensors(
     await _setup(hass, mock_config_entry)
 
     expected = {
-        "sensor.home_build_year": "1459",
-        "sensor.home_floor_area": "1311",
-        "sensor.home_intended_use": "kantoorfunctie,bijeenkomstfunctie,overige gebruiksfunctie",
-        "sensor.home_ridge_height": "21.9",
-        "sensor.home_roof_area": "823.7",
-        "sensor.neighbourhood_neighbourhood_name": "Nieuwe Markt e.o.",
-        "sensor.neighbourhood_average_gas_use_per_home": "660",
-        "sensor.neighbourhood_average_electricity_use_per_home": "1920",
-        "sensor.neighbourhood_residents": "1460",
-        "sensor.neighbourhood_homes": "957",
-        "sensor.neighbourhood_average_home_value_woz": "279000",
-        "sensor.neighbourhood_homes_with_solar_panels": "5",
-        "sensor.neighbourhood_gas_free_homes": "6",
+        "sensor.gouda_home_build_year": "1459",
+        "sensor.gouda_home_floor_area": "1311",
+        "sensor.gouda_home_intended_use": "mixed",
+        "sensor.gouda_home_ridge_height": "21.9",
+        "sensor.gouda_home_roof_area": "823.7",
+        "sensor.gouda_neighbourhood_name": "Nieuwe Markt e.o.",
+        "sensor.gouda_neighbourhood_average_gas_use_per_home": "660",
+        "sensor.gouda_neighbourhood_average_electricity_use_per_home": "1920",
+        "sensor.gouda_neighbourhood_residents": "1460",
+        "sensor.gouda_neighbourhood_homes": "957",
+        "sensor.gouda_neighbourhood_average_home_value_woz": "279000",
+        "sensor.gouda_neighbourhood_homes_with_solar_panels": "5",
+        "sensor.gouda_neighbourhood_gas_free_homes": "6",
     }
     for entity_id, value in expected.items():
         state = hass.states.get(entity_id)
         assert state is not None, entity_id
         assert state.state == value, entity_id
 
-    gas = hass.states.get("sensor.neighbourhood_average_gas_use_per_home")
+    gas = hass.states.get("sensor.gouda_neighbourhood_average_gas_use_per_home")
     assert gas.attributes[ATTR_UNIT_OF_MEASUREMENT] == "m³"
     assert gas.attributes["year"] == 2024
     assert gas.attributes["municipality_average"] == 730
@@ -78,17 +78,17 @@ async def test_home_and_neighbourhood_sensors(
     assert gas.attributes["detached_average"] is None
     assert "CBS" in gas.attributes[ATTR_ATTRIBUTION]
     assert "PDOK" in gas.attributes[ATTR_ATTRIBUTION]
-    ridge = hass.states.get("sensor.home_ridge_height")
+    ridge = hass.states.get("sensor.gouda_home_ridge_height")
     assert ridge.attributes["method"] == "ridge"
     assert "3DBAG" in ridge.attributes[ATTR_ATTRIBUTION]
-    hood = hass.states.get("sensor.neighbourhood_neighbourhood_name")
+    hood = hass.states.get("sensor.gouda_neighbourhood_name")
     assert hood.attributes["municipality"] == "Gouda"
 
     # Less common sensors are disabled by default.
     for entity_id in (
-        "sensor.home_median_roof_height",
-        "sensor.neighbourhood_households",
-        "sensor.neighbourhood_population_density",
+        "sensor.gouda_home_median_roof_height",
+        "sensor.gouda_neighbourhood_households",
+        "sensor.gouda_neighbourhood_population_density",
     ):
         entry = entity_registry.async_get(entity_id)
         assert (
@@ -96,7 +96,7 @@ async def test_home_and_neighbourhood_sensors(
             and entry.disabled_by is er.RegistryEntryDisabler.INTEGRATION
         )
 
-    fetched = entity_registry.async_get("sensor.neighbourhood_open_data_fetched")
+    fetched = entity_registry.async_get("sensor.gouda_neighbourhood_open_data_fetched")
     assert fetched.entity_category is not None
 
     devices = dr.async_entries_for_config_entry(
@@ -142,21 +142,25 @@ async def test_house_type_and_comparison(
         await _setup(hass, mock_config_entry)
 
     assert (
-        hass.states.get("sensor.neighbourhood_average_gas_use_for_my_house_type").state
+        hass.states.get(
+            "sensor.gouda_neighbourhood_average_gas_use_for_my_house_type"
+        ).state
         == "990"
     )
     assert (
         hass.states.get(
-            "sensor.neighbourhood_average_electricity_use_for_my_house_type"
+            "sensor.gouda_neighbourhood_average_electricity_use_for_my_house_type"
         ).state
         == "2160"
     )
-    gas = hass.states.get("sensor.home_gas_use_compared_to_neighbourhood")
+    gas = hass.states.get("sensor.gouda_home_gas_use_compared_to_neighbourhood")
     assert gas.state == "80"  # 792 / 990
     assert gas.attributes["reference"] == "neighbourhood_house_type"
     assert gas.attributes["reference_year"] == 2023
     assert gas.attributes["own_usage"] == 792
-    elec = hass.states.get("sensor.home_electricity_use_compared_to_neighbourhood")
+    elec = hass.states.get(
+        "sensor.gouda_home_electricity_use_compared_to_neighbourhood"
+    )
     assert elec.state == "unknown"
     assert elec.attributes["reason"] == "not_enough_history"
     assert len(issue_registry.issues) == 0
@@ -188,7 +192,7 @@ async def test_comparison_fallbacks(
     )
     with patch(USAGE, return_value=usage):
         await _setup(hass, mock_config_entry)
-    gas = hass.states.get("sensor.home_gas_use_compared_to_neighbourhood")
+    gas = hass.states.get("sensor.gouda_home_gas_use_compared_to_neighbourhood")
     assert gas.state == state
     assert gas.attributes["reason"] == reason
     assert gas.attributes["reference"] == reference
@@ -209,7 +213,7 @@ async def test_missing_meter_creates_repair_issue(
     await _setup(hass, mock_config_entry)
     issue_id = f"missing_gas_entity_{mock_config_entry.entry_id}"
     assert issue_registry.async_get_issue(DOMAIN, issue_id)
-    gas = hass.states.get("sensor.home_gas_use_compared_to_neighbourhood")
+    gas = hass.states.get("sensor.gouda_home_gas_use_compared_to_neighbourhood")
     assert gas.attributes["reason"] == "entity_missing"
 
     hass.states.async_set("sensor.removed_meter", "1")
@@ -218,7 +222,8 @@ async def test_missing_meter_creates_repair_issue(
         await hass.async_block_till_done()
     assert issue_registry.async_get_issue(DOMAIN, issue_id) is None
     assert (
-        hass.states.get("sensor.home_gas_use_compared_to_neighbourhood").state == "76"
+        hass.states.get("sensor.gouda_home_gas_use_compared_to_neighbourhood").state
+        == "76"
     )
 
     # Removing the entry also clears issues.
@@ -229,7 +234,7 @@ async def test_missing_meter_creates_repair_issue(
     assert issue_registry.async_get_issue(DOMAIN, issue_id) is None
 
 
-GAS = "sensor.home_gas_use_compared_to_neighbourhood"
+GAS = "sensor.gouda_home_gas_use_compared_to_neighbourhood"
 
 
 async def test_startup_meter_not_loaded_yet(
@@ -263,7 +268,9 @@ async def test_startup_meter_not_loaded_yet(
     gas = hass.states.get(GAS)
     assert gas.state == "76"  # 500 / 660
     assert gas.attributes["reason"] is None
-    elec = hass.states.get("sensor.home_electricity_use_compared_to_neighbourhood")
+    elec = hass.states.get(
+        "sensor.gouda_home_electricity_use_compared_to_neighbourhood"
+    )
     assert elec.attributes["reason"] == "entity_not_ready"
     assert len(issue_registry.issues) == 0
     assert open_data.call_count == calls
@@ -276,7 +283,9 @@ async def test_startup_meter_not_loaded_yet(
     issue_id = f"missing_electricity_entity_{mock_config_entry.entry_id}"
     assert issue_registry.async_get_issue(DOMAIN, issue_id)
     assert set(issue_registry.issues) == {(DOMAIN, issue_id)}
-    elec = hass.states.get("sensor.home_electricity_use_compared_to_neighbourhood")
+    elec = hass.states.get(
+        "sensor.gouda_home_electricity_use_compared_to_neighbourhood"
+    )
     assert elec.attributes["reason"] == "entity_missing"
     assert hass.states.get(GAS).state == "76"
     assert open_data.call_count == calls
@@ -386,3 +395,96 @@ async def test_recompute_before_first_data(
     coordinator.data = None
     await coordinator._async_recompute()
     assert coordinator.data is None
+
+
+async def test_device_names_follow_entry_title(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    device_registry: dr.DeviceRegistry,
+) -> None:
+    """Both devices carry the entry title, so entity IDs are unique per entry."""
+    await _setup(hass, mock_config_entry)
+    names = sorted(
+        d.name or ""
+        for d in dr.async_entries_for_config_entry(
+            device_registry, mock_config_entry.entry_id
+        )
+    )
+    assert names == ["Gouda home", "Gouda neighbourhood"]
+    # Short entity name on the neighbourhood device: no "Neighbourhood
+    # Neighbourhood name" any more.
+    hood = hass.states.get("sensor.gouda_neighbourhood_name")
+    assert hood.attributes["friendly_name"] == "Gouda neighbourhood Name"
+
+
+async def test_existing_entity_ids_are_kept(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """An update keeps the entity IDs of existing installations.
+
+    The unique IDs did not change, so the entity registry keeps the entity IDs
+    that were made by 0.1.x (sensor.home_*, sensor.neighbourhood_*).
+    """
+    mock_config_entry.add_to_hass(hass)
+    entry_id = mock_config_entry.entry_id
+    for key, object_id in (
+        ("build_year", "home_build_year"),
+        ("intended_use", "home_intended_use"),
+        ("neighbourhood", "neighbourhood_neighbourhood_name"),
+    ):
+        entity_registry.async_get_or_create(
+            "sensor",
+            DOMAIN,
+            f"{entry_id}_{key}",
+            suggested_object_id=object_id,
+            config_entry=mock_config_entry,
+        )
+    await _setup(hass, mock_config_entry)
+
+    assert hass.states.get("sensor.home_build_year").state == "1459"
+    assert hass.states.get("sensor.home_intended_use").state == "mixed"
+    assert (
+        hass.states.get("sensor.neighbourhood_neighbourhood_name").state
+        == "Nieuwe Markt e.o."
+    )
+    assert hass.states.get("sensor.gouda_home_build_year") is None
+    assert hass.states.get("sensor.gouda_neighbourhood_name") is None
+
+
+@pytest.mark.parametrize(
+    ("codes", "state", "uses"),
+    [
+        ("woonfunctie", "residential", ["residential"]),
+        ("Winkelfunctie", "retail", ["retail"]),
+        ("woonfunctie, kantoorfunctie", "mixed", ["residential", "office"]),
+        ("overige gebruiksfunctie", "other", ["other"]),
+        ("onbekende functie", "unknown", []),
+        (None, "unknown", []),
+    ],
+)
+async def test_intended_use_enum(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    codes: str | None,
+    state: str,
+    uses: list[str],
+) -> None:
+    """BAG codes become readable, translatable enum states."""
+    await _setup(hass, mock_config_entry)
+    coordinator = mock_config_entry.runtime_data
+    coordinator.data.building["intended_use"] = codes
+    coordinator.async_update_listeners()
+    await hass.async_block_till_done()
+
+    use = hass.states.get("sensor.gouda_home_intended_use")
+    assert use.state == state
+    assert use.attributes["device_class"] == "enum"
+    assert "mixed" in use.attributes["options"]
+    assert "residential" in use.attributes["options"]
+    assert use.attributes["uses"] == uses
+    assert use.attributes["bag_codes"] == codes

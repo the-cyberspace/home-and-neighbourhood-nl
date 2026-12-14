@@ -29,6 +29,6 @@ Style, the same in all repositories of the-cyberspace:
 ## Test instance
 
 - Copy `custom_components/huis_en_buurt` to `<config>/custom_components/`, restart, and add the integration with the
-  public demo address **Markt 1, Gouda** (the town hall). The sensors are `sensor.home_*` and
-  `sensor.neighbourhood_*`.
+  public demo address **Markt 1, Gouda** (the town hall). The sensors are `sensor.gouda_home_*` and
+  `sensor.gouda_neighbourhood_*`.
 - Home Assistant needs internet access for PDOK, CBS and 3DBAG, also for the setup dialog image.

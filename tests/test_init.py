@@ -38,7 +38,7 @@ async def test_setup_and_unload(
     assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
     await hass.async_block_till_done()
     assert mock_config_entry.state is ConfigEntryState.LOADED
-    assert hass.states.get("sensor.home_build_year").state == "1459"
+    assert hass.states.get("sensor.gouda_home_build_year").state == "1459"
 
     assert await hass.config_entries.async_unload(mock_config_entry.entry_id)
     await hass.async_block_till_done()
@@ -91,7 +91,7 @@ async def test_cache_survives_restart_and_outage(
     freezer.tick(timedelta(days=31))
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
-    assert hass.states.get("sensor.home_build_year").state == "1459"
+    assert hass.states.get("sensor.gouda_home_build_year").state == "1459"
     ours = "\n".join(
         r.getMessage() for r in caplog.records if r.name.startswith("custom_components")
     )

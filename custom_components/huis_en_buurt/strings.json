@@ -75,10 +75,10 @@
   },
   "device": {
     "home": {
-      "name": "Home"
+      "name": "{location} home"
     },
     "neighbourhood": {
-      "name": "Neighbourhood"
+      "name": "{location} neighbourhood"
     }
   },
   "entity": {
@@ -90,7 +90,21 @@
         "name": "Floor area"
       },
       "intended_use": {
-        "name": "Intended use"
+        "name": "Intended use",
+        "state": {
+          "residential": "Residential",
+          "assembly": "Assembly",
+          "detention": "Detention",
+          "healthcare": "Healthcare",
+          "industrial": "Industrial",
+          "office": "Office",
+          "lodging": "Lodging",
+          "education": "Education",
+          "sport": "Sport",
+          "retail": "Retail",
+          "other": "Other use",
+          "mixed": "Mixed use"
+        }
       },
       "ridge_height": {
         "name": "Ridge height"
@@ -102,7 +116,7 @@
         "name": "Roof area"
       },
       "neighbourhood": {
-        "name": "Neighbourhood name"
+        "name": "Name"
       },
       "gas_average": {
         "name": "Average gas use per home"

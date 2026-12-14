@@ -239,5 +239,7 @@ async def test_options_flow(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert mock_config_entry.options[CONF_HOUSE_TYPE] == "terraced"
     assert mock_config_entry.options[CONF_USE_3DBAG] is False
-    assert hass.states.get("sensor.home_ridge_height") is None
-    assert hass.states.get("sensor.neighbourhood_average_gas_use_for_my_house_type")
+    assert hass.states.get("sensor.gouda_home_ridge_height") is None
+    assert hass.states.get(
+        "sensor.gouda_neighbourhood_average_gas_use_for_my_house_type"
+    )

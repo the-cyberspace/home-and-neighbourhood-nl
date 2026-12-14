@@ -9,6 +9,8 @@ from typing import Any
 
 import pytest
 
+from custom_components.huis_en_buurt.sensor import INTENDED_USE_OPTIONS
+
 COMP = Path(__file__).resolve().parent.parent / "custom_components" / "huis_en_buurt"
 TRANSLATIONS = COMP / "translations"
 LANGUAGES = ("en", "nl", "fr", "de")
@@ -59,3 +61,15 @@ def test_placeholders_and_values(lang: str) -> None:
         assert sorted(PLACEHOLDER.findall(text)) == sorted(
             PLACEHOLDER.findall(en[key])
         ), key
+
+
+def test_intended_use_states_translated() -> None:
+    """Every option of the intended use enum has a translated state."""
+    for lang in LANGUAGES:
+        flat = _load(lang)
+        states = {
+            key.rsplit(".", 1)[1]
+            for key in flat
+            if key.startswith("entity.sensor.intended_use.state.")
+        }
+        assert states == set(INTENDED_USE_OPTIONS), lang
