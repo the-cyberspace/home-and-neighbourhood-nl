@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-18)
+
+- Documentation only (the integration itself only gets the new version number): the README has the downloads badge,
+  like the other projects of the-cyberspace. This release makes the current README visible in the Marketplace.
+
 ## 0.2.0 (2026-12-14)
 
 - Devices are named after the entry title (the town of the address), following the usual Home Assistant naming:
