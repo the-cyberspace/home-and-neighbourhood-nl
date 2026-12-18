@@ -13,6 +13,7 @@
 [![Licence](https://img.shields.io/github/license/the-cyberspace/huis-en-buurt-nl?label=licence)](https://github.com/the-cyberspace/huis-en-buurt-nl/blob/main/LICENSE)
 
 [![GitHub stars](https://img.shields.io/github/stars/the-cyberspace/huis-en-buurt-nl?style=flat&label=stars)](https://github.com/the-cyberspace/huis-en-buurt-nl/stargazers)
+[![Downloads of all releases](https://img.shields.io/github/downloads/the-cyberspace/huis-en-buurt-nl/total?label=downloads)](https://github.com/the-cyberspace/huis-en-buurt-nl/releases)
 [![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/huis-en-buurt-nl?label=last%20commit)](https://github.com/the-cyberspace/huis-en-buurt-nl/commits/main)
 [![Open issues](https://img.shields.io/github/issues/the-cyberspace/huis-en-buurt-nl?label=open%20issues)](https://github.com/the-cyberspace/huis-en-buurt-nl/issues)
 
