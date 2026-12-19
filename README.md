@@ -245,7 +245,6 @@ screenshots of these values.
 - Your own consumption is read from Home Assistant's statistics and **never leaves Home Assistant**.
 - The address, coordinates, ids and exact figures are not written to the log and are left out of diagnostics.
 
-
 ### Data usage
 
 Measured on 13 December 2026 (compressed, demo address):
@@ -312,7 +311,6 @@ Improvements and new languages are welcome. Copy `custom_components/huis_en_buur
 a pull request. `tests/test_translations.py` checks that every language has exactly the keys and placeholders of
 English. Please follow the Home Assistant terminology of your language (for example informal *du* in German, *vous* in
 French).
-
 
 ### Nederlands
 
