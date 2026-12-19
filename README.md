@@ -50,7 +50,7 @@ A Home Assistant integration that shows **facts about your home and your neighbo
 
 It only works for addresses in the Netherlands. No account, no API key, no cloud service of the maker.
 
-> **Bron: CBS, Kadaster/PDOK.** Roof heights: © 3DBAG by tudelft3d and 3DGI. See [Data and attribution](#data-and-attribution).
+> **Bron: CBS, Kadaster/PDOK.** Roof heights: © 3DBAG by tudelft3d and 3DGI. See [Data and attribution](#data-sources-and-attribution).
 
 ## Installation
 
@@ -122,31 +122,7 @@ cards:
 
 The comparison row needs a gas meter in the options, the "terraced house" row a house type.
 
-## Setup
-
-**Settings → Devices & services → Add integration → Huis & buurt NL.**
-
-1. Enter an address: street and house number with the town (`Markt 1 Gouda`), or postcode and house number
-   (`2801 JG 1`).
-2. Pick the right address from the list of results (PDOK address search, at most 10 results).
-
-The entry is named after the town only. One entry per address; you can add several addresses.
-YAML configuration is not supported.
-
-### Options
-
-**Settings → Devices & services → Huis & buurt NL → Configure.**
-
-| Option | Default | Description |
-|---|---|---|
-| House type | Not set | Terraced, end-of-terrace, semi-detached, detached or apartment. Adds two sensors with the neighbourhood average for that house type, and makes the comparison use it. |
-| Gas meter | – | A sensor with total gas use in m³ and long-term statistics (for example the gas meter of your P1/DSMR integration). Adds *Gas use compared to neighbourhood*. |
-| Electricity meter (from grid) | – | A sensor with total electricity taken from the grid in kWh. CBS publishes electricity *supplied by the grid* per home, so use your grid import, not your total consumption. |
-| Roof heights from 3DBAG | On | Off = no request to api.3dbag.nl and no roof sensors. |
-
-Changing the address later: **⋮ → Reconfigure**.
-
-## Entities
+## What you get
 
 Two service devices are created per entry, named after the entry title (the town of the address): for example
 **Gouda home** and **Gouda neighbourhood**. With an English user interface this gives entity IDs such as
@@ -189,6 +165,30 @@ your dashboards and automations afterwards.
 *Intended use* now has readable states (`residential`, `office`, `mixed`, …) instead of the raw BAG codes. If an
 automation or template compared the state with a BAG code such as `woonfunctie`, compare with the new key instead, or
 use the `bag_codes` attribute.
+
+## Setup
+
+**Settings → Devices & services → Add integration → Huis & buurt NL.**
+
+1. Enter an address: street and house number with the town (`Markt 1 Gouda`), or postcode and house number
+   (`2801 JG 1`).
+2. Pick the right address from the list of results (PDOK address search, at most 10 results).
+
+The entry is named after the town only. One entry per address; you can add several addresses.
+YAML configuration is not supported.
+
+### Options
+
+**Settings → Devices & services → Huis & buurt NL → Configure.**
+
+| Option | Default | Description |
+|---|---|---|
+| House type | Not set | Terraced, end-of-terrace, semi-detached, detached or apartment. Adds two sensors with the neighbourhood average for that house type, and makes the comparison use it. |
+| Gas meter | – | A sensor with total gas use in m³ and long-term statistics (for example the gas meter of your P1/DSMR integration). Adds *Gas use compared to neighbourhood*. |
+| Electricity meter (from grid) | – | A sensor with total electricity taken from the grid in kWh. CBS publishes electricity *supplied by the grid* per home, so use your grid import, not your total consumption. |
+| Roof heights from 3DBAG | On | Off = no request to api.3dbag.nl and no roof sensors. |
+
+Changing the address later: **⋮ → Reconfigure**.
 
 ## How the data is updated
 
@@ -233,20 +233,7 @@ automation:
 Show the attribution "Bron: CBS, Kadaster/PDOK" (and "© 3DBAG by tudelft3d and 3DGI" for roof data) when you publish
 screenshots of these values.
 
-## Data and attribution
-
-| Data | Provider | Licence | Used for |
-|---|---|---|---|
-| PDOK Location API (address search) | Kadaster via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Finding the address in the setup flow |
-| BAG (adres, verblijfsobject, pand) | Kadaster via PDOK | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) | Build year, floor area, intended use |
-| CBS Wijken en Buurten (Kerncijfers, editions 2023–2026) | CBS via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Neighbourhood figures |
-| 3DBAG | 3D geoinformation research group (TU Delft) and 3DGI | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit "© 3DBAG by tudelft3d and 3DGI", [copyright page](https://docs.3dbag.nl/en/copyright/) | Roof heights and roof area |
-
-**Bron: CBS, Kadaster/PDOK.** Details, the changes made to the data and the disclaimer are in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This project is not made, endorsed or supported by CBS, Kadaster,
-PDOK, TU Delft, 3DGI or the Home Assistant project.
-
-## Privacy
+## Privacy and data use
 
 - During setup the text you type is sent to the **PDOK Location API**, and the chosen address is looked up in the BAG.
 - The integration stores only the BAG ids of the address and its coordinates (in the config entry) plus the
@@ -258,7 +245,8 @@ PDOK, TU Delft, 3DGI or the Home Assistant project.
 - Your own consumption is read from Home Assistant's statistics and **never leaves Home Assistant**.
 - The address, coordinates, ids and exact figures are not written to the log and are left out of diagnostics.
 
-## Data usage
+
+### Data usage
 
 Measured on 13 December 2026 (compressed, demo address):
 
@@ -269,6 +257,19 @@ Measured on 13 December 2026 (compressed, demo address):
 | Daily wake-up, restart, reload | 0 | 0 |
 
 See [docs/data-usage.md](docs/data-usage.md).
+
+## Data sources and attribution
+
+| Data | Provider | Licence | Used for |
+|---|---|---|---|
+| PDOK Location API (address search) | Kadaster via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Finding the address in the setup flow |
+| BAG (adres, verblijfsobject, pand) | Kadaster via PDOK | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) | Build year, floor area, intended use |
+| CBS Wijken en Buurten (Kerncijfers, editions 2023–2026) | CBS via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Neighbourhood figures |
+| 3DBAG | 3D geoinformation research group (TU Delft) and 3DGI | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit "© 3DBAG by tudelft3d and 3DGI", [copyright page](https://docs.3dbag.nl/en/copyright/) | Roof heights and roof area |
+
+**Bron: CBS, Kadaster/PDOK.** Details, the changes made to the data and the disclaimer are in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This project is not made, endorsed or supported by CBS, Kadaster,
+PDOK, TU Delft, 3DGI or the Home Assistant project.
 
 ## Known limitations
 
@@ -312,7 +313,8 @@ a pull request. `tests/test_translations.py` checks that every language has exac
 English. Please follow the Home Assistant terminology of your language (for example informal *du* in German, *vous* in
 French).
 
-## In het Nederlands
+
+### Nederlands
 
 Huis & buurt NL toont **feiten over je woning en je buurt** uit Nederlandse open data: bouwjaar, gebruiksoppervlakte,
 gebruiksdoel en dakhoogtes van je adres (BAG, 3DBAG), en buurtcijfers van het CBS zoals inwoners, gemiddelde
@@ -341,4 +343,4 @@ welcome: open an issue or a discussion.
 
 ## Licence
 
-The code is [MIT](LICENSE). The open data keeps its own licence, see [Data and attribution](#data-and-attribution).
+The code is [MIT](LICENSE). The open data keeps its own licence, see [Data and attribution](#data-sources-and-attribution).
