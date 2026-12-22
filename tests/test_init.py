@@ -8,6 +8,7 @@ from typing import Any
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
+from homeassistant.util import dt as dt_util
 import pytest
 from pytest_homeassistant.common import (
     MockConfigEntry,
@@ -19,7 +20,7 @@ from pytest_homeassistant.test_util.aiohttp import (
 
 from custom_components.huis_en_buurt.const import DOMAIN
 
-from .conftest import register_open_data
+from .conftest import SOIL_URL, WKPB_URL, register_open_data
 
 pytestmark = pytest.mark.freeze_time("2026-12-13 12:00:00+00:00")
 
@@ -132,3 +133,109 @@ async def test_remove_entry_deletes_cache(
     assert await hass.config_entries.async_remove(mock_config_entry.entry_id)
     await hass.async_block_till_done()
     assert key not in hass_storage
+
+
+def _calls_to(aioclient_mock: AiohttpClientMocker, prefix: str) -> int:
+    return sum(
+        1 for call in aioclient_mock.mock_calls if str(call[1]).startswith(prefix)
+    )
+
+
+async def test_restrictions_and_soil_refresh_on_their_own(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    hass_storage: dict[str, Any],
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Restrictions weekly, soil monthly; failures keep the old values."""
+    wkpb = WKPB_URL.split("{", 1)[0]
+    register_open_data(aioclient_mock)
+    mock_config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert _calls_to(aioclient_mock, wkpb) == 2
+    assert _calls_to(aioclient_mock, SOIL_URL) == 1
+    stored = hass_storage[f"{DOMAIN}.{mock_config_entry.entry_id}"]["data"]
+    assert stored["restrictions"]["count"] == 12
+    assert stored["soil"]["group"] == "sand"
+
+    # After 8 days only the restrictions are fetched again.
+    aioclient_mock.clear_requests()
+    register_open_data(aioclient_mock)
+    freezer.tick(timedelta(days=8))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert _calls_to(aioclient_mock, wkpb) == 2
+    assert _calls_to(aioclient_mock, SOIL_URL) == 0
+    assert _remote_calls(aioclient_mock) == 2
+
+    # A week later PDOK fails: the old values stay, and no retry within 6 h.
+    aioclient_mock.clear_requests()
+    register_open_data(aioclient_mock, status=503)
+    freezer.tick(timedelta(days=8))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    failed = _remote_calls(aioclient_mock)
+    assert failed == 1  # the first collection fails, the rest is skipped
+    state = hass.states.get("sensor.gouda_plot_public_restrictions_nearby")
+    assert state.state == "12"
+    coordinator = mock_config_entry.runtime_data
+    await coordinator.async_refresh()
+    assert _remote_calls(aioclient_mock) == failed
+
+    # Without cached main data (or for another address) nothing is fetched.
+    coordinator._remote = None
+    await coordinator._async_refresh_extras(coordinator._last_attempt)
+    assert _remote_calls(aioclient_mock) == failed
+
+
+async def test_upgrade_fetches_only_the_new_data(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    hass_storage: dict[str, Any],
+) -> None:
+    """A cache from 0.2.x gets restrictions and soil without a full download."""
+    register_open_data(aioclient_mock)
+    mock_config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+    key = f"{DOMAIN}.{mock_config_entry.entry_id}"
+    old = dict(hass_storage[key]["data"])
+    for extra in ("restrictions", "restrictions_fetched", "soil", "soil_fetched"):
+        old.pop(extra)
+    assert await hass.config_entries.async_unload(mock_config_entry.entry_id)
+    hass_storage[key]["data"] = old
+
+    aioclient_mock.clear_requests()
+    register_open_data(aioclient_mock)
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert _remote_calls(aioclient_mock) == 3
+    assert hass.states.get("sensor.gouda_plot_soil_type").state == "sand"
+    assert hass.states.get("sensor.gouda_home_build_year").state == "1459"
+
+
+async def test_main_refresh_keeps_restrictions_and_soil(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """The monthly main refresh does not throw away fresh restrictions."""
+    register_open_data(aioclient_mock)
+    mock_config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = mock_config_entry.runtime_data
+    # Pretend the restrictions were refreshed just now, the main data 31 days ago.
+    freezer.tick(timedelta(days=31))
+    coordinator._remote["restrictions_fetched"] = dt_util.utcnow().isoformat()
+    aioclient_mock.clear_requests()
+    register_open_data(aioclient_mock)
+    await coordinator.async_refresh()
+    wkpb = WKPB_URL.split("{", 1)[0]
+    assert _calls_to(aioclient_mock, wkpb) == 0
+    assert _calls_to(aioclient_mock, SOIL_URL) == 1
+    assert coordinator.data.restrictions["count"] == 12

@@ -11,6 +11,7 @@ from .coordinator import HuisEnBuurtCoordinator
 DEVICE_MODELS: dict[str, tuple[str, str]] = {
     "home": ("Kadaster (BAG) via PDOK", "BAG / 3DBAG"),
     "neighbourhood": ("CBS via PDOK", "Kerncijfers Wijken en Buurten"),
+    "parcel": ("Kadaster and BRO via PDOK", "WKPB / BRO Bodemkaart"),
 }
 
 

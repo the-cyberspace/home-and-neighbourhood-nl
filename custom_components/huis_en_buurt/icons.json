@@ -69,6 +69,15 @@
       },
       "electricity_comparison": {
         "default": "mdi:scale-balance"
+      },
+      "restrictions_at_address": {
+        "default": "mdi:file-document-alert-outline"
+      },
+      "restrictions_nearby": {
+        "default": "mdi:map-marker-alert-outline"
+      },
+      "soil_type": {
+        "default": "mdi:shovel"
       }
     }
   }

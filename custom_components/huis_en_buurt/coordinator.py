@@ -33,7 +33,9 @@ from .const import (
     DOMAIN,
     HOUSE_TYPE_NONE,
     REMOTE_REFRESH,
+    RESTRICTIONS_REFRESH,
     RETRY_AFTER_FAILURE,
+    SOIL_REFRESH,
     STORAGE_VERSION,
     UPDATE_INTERVAL,
 )
@@ -47,6 +49,7 @@ COMPARE_KINDS: dict[str, str] = {
     "electricity": CONF_ELECTRICITY_ENTITY,
 }
 STAT_UNITS = {"volume": "m³", "energy": "kWh"}
+EXTRAS_KEYS = ("restrictions", "restrictions_fetched", "soil", "soil_fetched")
 
 type HuisEnBuurtConfigEntry = ConfigEntry[HuisEnBuurtCoordinator]
 
@@ -59,6 +62,8 @@ class HuisEnBuurtData:
     roof: dict[str, Any] | None
     neighbourhood: dict[str, Any] | None
     fetched: datetime
+    restrictions: dict[str, Any] | None = None
+    soil: dict[str, Any] | None = None
     comparison: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
@@ -91,6 +96,7 @@ class HuisEnBuurtCoordinator(DataUpdateCoordinator[HuisEnBuurtData]):
         )
         self._remote: dict[str, Any] | None = None
         self._last_attempt: datetime | None = None
+        self._extras_attempt: dict[str, datetime] = {}
         self._failing = False
         # Meters that had no state yet: one listener each, plus one for "started".
         self._waiting: dict[str, CALLBACK_TYPE] = {}
@@ -167,8 +173,16 @@ class HuisEnBuurtCoordinator(DataUpdateCoordinator[HuisEnBuurtData]):
                 if self._failing:
                     _LOGGER.info("Open data refreshed again")
                     self._failing = False
+                previous = self._remote or {}
+                if previous.get(CONF_OBJECT_ID) == remote[CONF_OBJECT_ID]:
+                    # Restrictions and soil have their own refresh rhythm.
+                    for key in EXTRAS_KEYS:
+                        if key in previous:
+                            remote.setdefault(key, previous[key])
                 self._remote = remote
                 await self._store.async_save(remote)
+
+        await self._async_refresh_extras(now)
 
         remote = self._remote or {}
         fetched = dt_util.parse_datetime(str(remote.get("fetched", ""))) or now
@@ -177,9 +191,51 @@ class HuisEnBuurtCoordinator(DataUpdateCoordinator[HuisEnBuurtData]):
             roof=remote.get("roof"),
             neighbourhood=remote.get("neighbourhood"),
             fetched=fetched,
+            restrictions=remote.get("restrictions"),
+            soil=remote.get("soil"),
         )
         data.comparison = await self._async_comparison(data)
         return data
+
+    async def _async_refresh_extras(self, now: datetime) -> None:
+        """Refresh restrictions (weekly) and soil (monthly) on their own.
+
+        A failure here never fails the update: the previous values are kept
+        and the next try comes after RETRY_AFTER_FAILURE.
+        """
+        remote = self._remote
+        if not remote or (
+            remote.get(CONF_OBJECT_ID) != self.config_entry.data[CONF_OBJECT_ID]
+        ):
+            return
+        changed = False
+        for key, max_age in (
+            ("restrictions", RESTRICTIONS_REFRESH),
+            ("soil", SOIL_REFRESH),
+        ):
+            fetched = dt_util.parse_datetime(str(remote.get(f"{key}_fetched", "")))
+            if fetched is not None and now - fetched <= max_age:
+                continue
+            attempt = self._extras_attempt.get(key)
+            if attempt is not None and now - attempt < RETRY_AFTER_FAILURE:
+                continue
+            self._extras_attempt[key] = now
+            value: dict[str, Any] | None
+            try:
+                if key == "restrictions":
+                    value = await self.client.async_get_restrictions(
+                        self._lat, self._lon
+                    )
+                else:
+                    value = await self.client.async_get_soil(self._lat, self._lon)
+            except PdokError as err:
+                _LOGGER.info("Could not refresh %s (%s); retrying later", key, err)
+                continue
+            remote[key] = value
+            remote[f"{key}_fetched"] = now.isoformat()
+            changed = True
+        if changed:
+            await self._store.async_save(remote)
 
     # ----- comparison with own consumption (local only) -------------------- #
     def _issue_id(self, kind: str) -> str:

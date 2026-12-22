@@ -79,6 +79,9 @@
     },
     "neighbourhood": {
       "name": "{location} neighbourhood"
+    },
+    "parcel": {
+      "name": "{location} plot"
     }
   },
   "entity": {
@@ -165,6 +168,22 @@
       },
       "electricity_comparison": {
         "name": "Electricity use compared to neighbourhood"
+      },
+      "restrictions_at_address": {
+        "name": "Public restrictions on the parcel"
+      },
+      "restrictions_nearby": {
+        "name": "Public restrictions nearby"
+      },
+      "soil_type": {
+        "name": "Soil type",
+        "state": {
+          "sand": "Sand",
+          "clay": "Clay",
+          "peat": "Peat",
+          "loam": "Loam",
+          "other": "Other"
+        }
       }
     }
   },

@@ -63,6 +63,18 @@ async def async_get_config_entry_diagnostics(
             },
             "municipality_year": (hood.get("municipality") or {}).get("year"),
         }
+        # Restrictions (with distances and monument numbers) and the soil
+        # name/code could point to the parcel: keep counts and the group.
+        restrictions = data["restrictions"]
+        if restrictions is not None:
+            data["restrictions"] = {
+                "count": restrictions.get("count"),
+                "at_address": len(restrictions.get("at_address") or []),
+                "groups": restrictions.get("groups"),
+                "truncated": restrictions.get("truncated"),
+            }
+        if data["soil"] is not None:
+            data["soil"] = {"group": data["soil"].get("group")}
     return {
         "entry": async_redact_data(
             {

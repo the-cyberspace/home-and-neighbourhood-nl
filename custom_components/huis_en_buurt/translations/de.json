@@ -79,6 +79,9 @@
     },
     "neighbourhood": {
       "name": "Nachbarschaft {location}"
+    },
+    "parcel": {
+      "name": "{location} Grundstück"
     }
   },
   "entity": {
@@ -165,6 +168,22 @@
       },
       "electricity_comparison": {
         "name": "Stromverbrauch im Vergleich zur Nachbarschaft"
+      },
+      "restrictions_at_address": {
+        "name": "Öffentlich-rechtliche Beschränkungen auf dem Grundstück"
+      },
+      "restrictions_nearby": {
+        "name": "Öffentlich-rechtliche Beschränkungen in der Nähe"
+      },
+      "soil_type": {
+        "name": "Bodenart",
+        "state": {
+          "sand": "Sand",
+          "clay": "Ton",
+          "peat": "Moor",
+          "loam": "Lehm",
+          "other": "Sonstige"
+        }
       }
     }
   },

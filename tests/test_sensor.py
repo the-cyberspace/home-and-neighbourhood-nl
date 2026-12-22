@@ -28,6 +28,8 @@ from custom_components.huis_en_buurt.const import (
     DOMAIN,
 )
 
+from .conftest import SOIL_URL, WKPB_URL, load, register_open_data
+
 pytestmark = pytest.mark.freeze_time("2026-12-13 12:00:00+00:00")
 USAGE = "custom_components.huis_en_buurt.coordinator.async_own_usage"
 
@@ -103,12 +105,12 @@ async def test_home_and_neighbourhood_sensors(
         device_registry, mock_config_entry.entry_id
     )
     assert {d.entry_type for d in devices} == {dr.DeviceEntryType.SERVICE}
-    assert len(devices) == 2
+    assert len(devices) == 3
     assert all(
         (DOMAIN, f"{mock_config_entry.entry_id}_{key}") in d.identifiers
         for d, key in zip(
             sorted(devices, key=lambda d: d.name or ""),
-            ("home", "neighbourhood"),
+            ("home", "neighbourhood", "parcel"),
             strict=True,
         )
     )
@@ -403,7 +405,7 @@ async def test_device_names_follow_entry_title(
     mock_config_entry: MockConfigEntry,
     device_registry: dr.DeviceRegistry,
 ) -> None:
-    """Both devices carry the entry title, so entity IDs are unique per entry."""
+    """All devices carry the entry title, so entity IDs are unique per entry."""
     await _setup(hass, mock_config_entry)
     names = sorted(
         d.name or ""
@@ -411,7 +413,7 @@ async def test_device_names_follow_entry_title(
             device_registry, mock_config_entry.entry_id
         )
     )
-    assert names == ["Gouda home", "Gouda neighbourhood"]
+    assert names == ["Gouda home", "Gouda neighbourhood", "Gouda plot"]
     # Short entity name on the neighbourhood device: no "Neighbourhood
     # Neighbourhood name" any more.
     hood = hass.states.get("sensor.gouda_neighbourhood_name")
@@ -488,3 +490,62 @@ async def test_intended_use_enum(
     assert "residential" in use.attributes["options"]
     assert use.attributes["uses"] == uses
     assert use.attributes["bag_codes"] == codes
+
+
+async def test_parcel_sensors(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Public-law restrictions (WKPB) and the soil type (BRO soil map)."""
+    await _setup(hass, mock_config_entry)
+
+    # The old town hall is a national monument: one restriction on the parcel.
+    at = hass.states.get("sensor.gouda_plot_public_restrictions_on_the_parcel")
+    assert at.state == "1"
+    assert "publiekrechtelijke beperkingen" in at.attributes[ATTR_ATTRIBUTION]
+    first = at.attributes["restrictions"][0]
+    assert first["group"] == "Erfgoedwet"
+    assert first["distance"] == 0
+    assert first["monument_number"]
+    assert "id" not in first
+
+    near = hass.states.get("sensor.gouda_plot_public_restrictions_nearby")
+    assert near.state == "12"
+    assert near.attributes["radius"] == 250
+    assert near.attributes["by_group"] == {"Erfgoedwet": 8, "Gemeentewet": 4}
+    assert len(near.attributes["nearest"]) == 10
+    distances = [x["distance"] for x in near.attributes["nearest"]]
+    assert distances == sorted(distances)
+    assert near.attributes["incomplete"] is False
+
+    soil = hass.states.get("sensor.gouda_plot_soil_type")
+    assert soil.state == "sand"
+    assert soil.attributes["options"] == ["sand", "clay", "peat", "loam", "other"]
+    assert soil.attributes["soil_name"] == "Duinvaaggronden"
+    assert soil.attributes["texture"] == "leemarm en zwak lemig fijn zand"
+    assert soil.attributes["soil_code"] == "Zd21"
+    assert "BRO" in soil.attributes[ATTR_ATTRIBUTION]
+
+
+async def test_parcel_sensors_without_data(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Built-up areas have no soil map; failing restrictions stay unknown."""
+    aioclient_mock.get(SOIL_URL, json=load("soil_demo.json"))
+    for coll in ("pb_multipolygon", "pb_multilinestring"):
+        aioclient_mock.get(WKPB_URL.format(collection=coll), status=503)
+    register_open_data(aioclient_mock)
+    await _setup(hass, mock_config_entry)
+    assert hass.states.get("sensor.gouda_plot_soil_type").state == "unknown"
+    assert (
+        hass.states.get("sensor.gouda_plot_public_restrictions_on_the_parcel").state
+        == "unknown"
+    )
+    assert hass.states.get("sensor.gouda_plot_public_restrictions_nearby").state == (
+        "unknown"
+    )
+    # The main data is not affected.
+    assert hass.states.get("sensor.gouda_home_build_year").state == "1459"

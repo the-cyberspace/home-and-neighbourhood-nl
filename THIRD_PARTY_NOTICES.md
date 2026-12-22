@@ -13,6 +13,8 @@ own licence.
 | BAG: adres, verblijfsobject, pand (OGC API v2) | Kadaster via PDOK | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) (`license` link on https://api.pdok.nl/kadaster/bag/ogc/v2) | `attribution`: "Bron: Kadaster/PDOK (BAG)" |
 | CBS Wijken en Buurten 2023–2026 (Kerncijfers) | CBS via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`license` link on https://api.pdok.nl/cbs/wijken-en-buurten-2024/ogc/v1 and the other editions); CBS: reuse allowed "mits CBS als bron wordt vermeld" (https://www.cbs.nl/nl-nl/over-ons/website/copyright) | `attribution`: "Bron: CBS, Kadaster/PDOK (CBS Wijken en Buurten, CC BY 4.0)" |
 | 3DBAG (roof heights, roof area) | 3D geoinformation research group (TU Delft) and 3DGI | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://docs.3dbag.nl/en/copyright/ | `attribution`: "© 3DBAG by tudelft3d and 3DGI (CC BY 4.0)" |
+| Publiekrechtelijke beperkingen Wkpb (OGC API) | Kadaster via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`license` link on https://api.pdok.nl/kadaster/brk-publiekrechtelijke-beperkingen-wkpb/ogc/v1, checked 22-12-2026) | `attribution`: "Bron: Kadaster/PDOK (Wkpb, publiekrechtelijke beperkingen, CC BY 4.0)" |
+| BRO Bodemkaart (WMS GetFeatureInfo, layer `soilarea`) | BRO (TNO/WUR) via PDOK | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (`AccessConstraints` in the WMS capabilities, checked 22-12-2026) | `attribution`: "Bron: BRO Bodemkaart (TNO/WUR) via PDOK" |
 
 **Changes to the data** (CC BY 4.0 §3(a)(1)(B)). The integration does not redistribute the data unchanged:
 
@@ -25,15 +27,22 @@ own licence.
 - 3DBAG: heights are converted from NAP to "above ground level" (roof height minus `b3_h_maaiveld`) and rounded to
   0.1 m; for roofs without a ridge the 70th percentile roof height is used; flat and slanted roof areas are added up.
 
+- Wkpb: only restrictions that have not ended are kept; per restriction the group, legal basis (shortened to 160
+  characters), code, start date, authority and monument number, plus the distance from the address point to the
+  restricted parcel (computed, rounded to 1 m). Geometries are not stored.
+
 The data is provided "as is" by its licensors, without warranties; see the licences linked above.
 
 **No endorsement.** This integration is an independent project. It is not made, endorsed or supported by CBS,
-Kadaster, PDOK, TU Delft, 3DGI or the Home Assistant project. Their names are used only to credit the data.
+Kadaster, PDOK, BRO, TNO, WUR, TU Delft, 3DGI or the Home Assistant project. Their names are used only to credit the data.
 
 ## Test fixtures
 
 `tests/fixtures/*.json` are responses of the services above for a public building (Markt 1, Gouda: the old town hall),
-recorded on 13-12-2026 with `scripts/record_fixtures.py`. The KWB geometries were removed. Same licences and credits
+recorded on 13-12-2026 with `scripts/record_fixtures.py`. The KWB geometries were removed. The Wkpb fixtures
+(22-12-2026) keep only the 12 restrictions nearest to that building, with coordinates rounded to 7 decimals. The soil
+fixtures (22-12-2026) are for the same building (empty: built-up area) and for a point without an address in the
+countryside (52.10 N, 5.80 E); their geometries were removed. Same licences and credits
 as above: Bron: CBS, Kadaster/PDOK; © 3DBAG by tudelft3d and 3DGI.
 
 ## Brand images

@@ -29,6 +29,11 @@ PDOK = "https://api.pdok.nl"
 BAG = f"{PDOK}/kadaster/bag/ogc/v2/collections"
 SEARCH_URL = f"{PDOK}/kadaster/location-api/v1/search"
 DBAG_URL = "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.{pand_id}"
+WKPB_URL = (
+    f"{PDOK}/kadaster/brk-publiekrechtelijke-beperkingen-wkpb/ogc/v1/collections/"
+    "{collection}/items"
+)
+SOIL_URL = "https://service.pdok.nl/bzk/bro-bodemkaart/wms/v1_0"
 
 ADDRESS_ID = "245b5081-166e-54dd-aff5-cc7c3f101920"
 OBJECT_ID = "0513010013060645"
@@ -89,6 +94,13 @@ def register_open_data(
     aioclient_mock.get(
         DBAG_URL.format(pand_id=PAND_ID), status=status, json=load("3dbag.json")
     )
+    for coll in ("pb_multipolygon", "pb_multilinestring"):
+        aioclient_mock.get(
+            WKPB_URL.format(collection=coll),
+            status=status,
+            json=load(f"wkpb_{coll}.json"),
+        )
+    aioclient_mock.get(SOIL_URL, status=status, json=load("soil_countryside.json"))
     for year in range(2030, 2015, -1):
         for coll in ("buurten", "gemeenten"):
             url = f"{PDOK}/cbs/wijken-en-buurten-{year}/ogc/v1/collections/{coll}/items"

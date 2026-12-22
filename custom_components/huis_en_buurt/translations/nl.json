@@ -79,6 +79,9 @@
     },
     "neighbourhood": {
       "name": "Buurt {location}"
+    },
+    "parcel": {
+      "name": "{location} perceel"
     }
   },
   "entity": {
@@ -165,6 +168,22 @@
       },
       "electricity_comparison": {
         "name": "Stroomverbruik vergeleken met de buurt"
+      },
+      "restrictions_at_address": {
+        "name": "Publiekrechtelijke beperkingen op het perceel"
+      },
+      "restrictions_nearby": {
+        "name": "Publiekrechtelijke beperkingen in de buurt"
+      },
+      "soil_type": {
+        "name": "Bodemsoort",
+        "state": {
+          "sand": "Zand",
+          "clay": "Klei",
+          "peat": "Veen",
+          "loam": "Leem",
+          "other": "Overig"
+        }
       }
     }
   },

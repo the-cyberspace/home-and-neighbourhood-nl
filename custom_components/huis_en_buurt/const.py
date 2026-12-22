@@ -34,11 +34,17 @@ HOUSE_TYPES: Final = (
 UPDATE_INTERVAL: Final = timedelta(days=1)
 REMOTE_REFRESH: Final = timedelta(days=30)
 RETRY_AFTER_FAILURE: Final = timedelta(hours=6)
+# Public-law restrictions change more often than the other open data; the soil
+# map hardly ever. Both are refreshed on their own, after the main data.
+RESTRICTIONS_REFRESH: Final = timedelta(days=7)
+SOIL_REFRESH: Final = timedelta(days=30)
 
 STORAGE_VERSION: Final = 1
 
 ATTRIBUTION: Final = (
-    "Bron: CBS, Kadaster/PDOK (BAG, CBS Wijken en Buurten). "
-    "Daken: © 3DBAG by tudelft3d and 3DGI"
+    "Bron: CBS, Kadaster/PDOK (BAG, CBS Wijken en Buurten, WKPB), "
+    "BRO Bodemkaart. Daken: © 3DBAG by tudelft3d and 3DGI"
 )
-ATTRIBUTION_NO_3DBAG: Final = "Bron: CBS, Kadaster/PDOK (BAG, CBS Wijken en Buurten)"
+ATTRIBUTION_NO_3DBAG: Final = (
+    "Bron: CBS, Kadaster/PDOK (BAG, CBS Wijken en Buurten, WKPB), BRO Bodemkaart"
+)

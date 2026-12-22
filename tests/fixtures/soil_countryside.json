@@ -1,0 +1,28 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "soilarea.93b8c368-bb4a-4980-a359-0e72bf798db9",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "beginlifespan": "",
+    "endlifespan": "",
+    "first_soilcode": "Zd21",
+    "first_soilname": "Duinvaaggronden; leemarm en zwak lemig fijn zand",
+    "maparea_collection": "Eerste opname met uitgebreide veldverkenning",
+    "maparea_id": "V2025-1..soilarea.0000015304",
+    "normal_soilprofile_code": "Zd21g",
+    "normal_soilprofile_name": "Duinvaaggronden; leemarm en zwak lemig fijn zand",
+    "soilcode": "gZd21",
+    "soilslope": "Niet opgenomen"
+   }
+  }
+ ],
+ "crs": {
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  },
+  "type": "name"
+ }
+}

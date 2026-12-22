@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- New device *<town> plot* with three sensors:
+  - **Public restrictions on the parcel** and **Public restrictions nearby** (within 250 m) from the Kadaster
+    register of public-law restrictions (Wkpb, PDOK OGC API): group, legal basis, authority, start date, monument
+    number and distance. Refreshed once a week.
+  - **Soil type** from the BRO soil map (PDOK WMS): an enum sensor `sand`, `clay`, `peat`, `loam`, `other`, with the
+    soil name, texture and code as attributes. Refreshed once every 30 days; unknown in built-up areas.
+- A failure of these extra sources never affects the other sensors; the previous values are kept and retried after
+  6 hours. After an update from 0.2.x only the new data is downloaded.
+- Requests send a `Referer` with the project page, as PDOK asks (PDOK, December 2026: no rate limits, Referer
+  welcome).
+- Translations (en/nl/de/fr), diagnostics (only counts and the soil group), tests and fixtures for the new sensors.
+
 ## 0.2.1 (2026-12-18)
 
 - Documentation only (the integration itself only gets the new version number): the README has the downloads badge,

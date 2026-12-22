@@ -50,9 +50,20 @@ async def test_diagnostics_redacted(
         "1459",
         "1311",
         "sensor.gas_meter",
+        "monument",
+        "Duinvaaggronden",
+        "Zd21",
+        "Staat",
     ):
         assert secret not in text, secret
     assert diag["entry"]["title"] == "**REDACTED**"
     assert diag["last_update_success"] is True
     assert "build_year" in diag["data"]["building"]
     assert diag["data"]["neighbourhood"]["value_years"]["gas"] == 2024
+    assert diag["data"]["restrictions"] == {
+        "count": 12,
+        "at_address": 1,
+        "groups": {"Erfgoedwet": 8, "Gemeentewet": 4},
+        "truncated": False,
+    }
+    assert diag["data"]["soil"] == {"group": "sand"}

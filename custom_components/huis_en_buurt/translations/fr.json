@@ -79,6 +79,9 @@
     },
     "neighbourhood": {
       "name": "Quartier {location}"
+    },
+    "parcel": {
+      "name": "{location} parcelle"
     }
   },
   "entity": {
@@ -165,6 +168,22 @@
       },
       "electricity_comparison": {
         "name": "Consommation d'électricité par rapport au quartier"
+      },
+      "restrictions_at_address": {
+        "name": "Restrictions de droit public sur la parcelle"
+      },
+      "restrictions_nearby": {
+        "name": "Restrictions de droit public à proximité"
+      },
+      "soil_type": {
+        "name": "Type de sol",
+        "state": {
+          "sand": "Sable",
+          "clay": "Argile",
+          "peat": "Tourbe",
+          "loam": "Limon",
+          "other": "Autre"
+        }
       }
     }
   },

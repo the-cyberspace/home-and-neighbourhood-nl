@@ -10,6 +10,7 @@ Never run this with a private address; the files end up in the repository.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import urllib.parse
 import urllib.request
@@ -17,8 +18,14 @@ import urllib.request
 DEMO_QUERY = "Markt 1 Gouda"
 OUT = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 UA = {
-    "User-Agent": "huis-en-buurt-nl-fixtures (+https://github.com/the-cyberspace/huis-en-buurt-nl)"
+    "User-Agent": "huis-en-buurt-nl-fixtures (+https://github.com/the-cyberspace/huis-en-buurt-nl)",
+    "Referer": "https://github.com/the-cyberspace/huis-en-buurt-nl",
 }
+# A public point in the countryside (Veluwe, no address): the soil map does not
+# cover built-up areas such as the Gouda town centre.
+SOIL_DEMO = (52.10, 5.80)
+# Keep the restriction fixture small: only the nearest ones around the demo.
+KEEP_RESTRICTIONS = 12
 
 
 def get(url: str, params: dict[str, str] | None = None) -> tuple[int, object]:
@@ -86,6 +93,75 @@ def main() -> None:
                 feature["geometry"] = None  # not used; keeps the fixtures small
             kwb.pop("links", None)
             save(f"kwb_{year}_{coll}.json", kwb)
+    record_restrictions(lat, lon)
+    save("soil_demo.json", soil(lat, lon))
+    save("soil_countryside.json", soil(*SOIL_DEMO))
+
+
+def _vertices(coords: object) -> list[list[float]]:
+    if isinstance(coords, list) and coords and isinstance(coords[0], (int, float)):
+        return [coords]
+    out: list[list[float]] = []
+    for item in coords if isinstance(coords, list) else []:
+        out.extend(_vertices(item))
+    return out
+
+
+def _round(coords: object) -> object:
+    if isinstance(coords, list):
+        return [_round(c) for c in coords]
+    return round(coords, 7) if isinstance(coords, float) else coords
+
+
+def record_restrictions(lat: float, lon: float) -> None:
+    """WKPB around the demo, trimmed to the nearest few features."""
+    dlat = 250 / 111320
+    dlon = dlat / math.cos(math.radians(lat))
+    bbox = f"{lon - dlon:.6f},{lat - dlat:.6f},{lon + dlon:.6f},{lat + dlat:.6f}"
+    base = "https://api.pdok.nl/kadaster/brk-publiekrechtelijke-beperkingen-wkpb/ogc/v1/collections"
+    for coll in ("pb_multipolygon", "pb_multilinestring"):
+        _, data = get(
+            f"{base}/{coll}/items", {"f": "json", "limit": "500", "bbox": bbox}
+        )
+
+        def near(feature: dict) -> float:
+            pts = _vertices((feature.get("geometry") or {}).get("coordinates"))
+            return min((math.hypot(p[0] - lon, p[1] - lat) for p in pts), default=9)
+
+        features = sorted(data.get("features") or [], key=near)[:KEEP_RESTRICTIONS]
+        for feature in features:
+            feature["geometry"]["coordinates"] = _round(
+                feature["geometry"]["coordinates"]
+            )
+            feature.pop("links", None)
+        save(f"wkpb_{coll}.json", {"type": "FeatureCollection", "features": features})
+
+
+def soil(lat: float, lon: float) -> object:
+    """BRO soil map GetFeatureInfo; geometry dropped (not used)."""
+    dlat = 10 / 111320
+    dlon = dlat / math.cos(math.radians(lat))
+    _, data = get(
+        "https://service.pdok.nl/bzk/bro-bodemkaart/wms/v1_0",
+        {
+            "SERVICE": "WMS",
+            "VERSION": "1.3.0",
+            "REQUEST": "GetFeatureInfo",
+            "LAYERS": "soilarea",
+            "QUERY_LAYERS": "soilarea",
+            "STYLES": "",
+            "CRS": "EPSG:4326",
+            "BBOX": f"{lat - dlat:.7f},{lon - dlon:.7f},{lat + dlat:.7f},{lon + dlon:.7f}",
+            "WIDTH": "21",
+            "HEIGHT": "21",
+            "I": "10",
+            "J": "10",
+            "INFO_FORMAT": "application/json",
+        },
+    )
+    for feature in data.get("features") or []:
+        feature["geometry"] = None
+    return data
 
 
 if __name__ == "__main__":

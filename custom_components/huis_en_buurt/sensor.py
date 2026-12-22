@@ -42,6 +42,9 @@ ATTR_OPEN_DATA = "Bron: CBS, Kadaster/PDOK"
 ATTR_BAG = "Bron: Kadaster/PDOK (BAG)"
 ATTR_CBS = "Bron: CBS, Kadaster/PDOK (CBS Wijken en Buurten, CC BY 4.0)"
 ATTR_3DBAG = "© 3DBAG by tudelft3d and 3DGI (CC BY 4.0); Bron: Kadaster/PDOK (BAG)"
+ATTR_WKPB = "Bron: Kadaster/PDOK (Wkpb, publiekrechtelijke beperkingen, CC BY 4.0)"
+ATTR_SOIL = "Bron: BRO Bodemkaart (TNO/WUR) via PDOK"
+SOIL_OPTIONS: list[str] = ["sand", "clay", "peat", "loam", "other"]
 ATTR_COMPARE = "Bron: CBS (buurtgemiddelde); eigen verbruik uit Home Assistant"
 
 
@@ -355,6 +358,70 @@ NEIGHBOURHOOD_SENSORS: tuple[HuisEnBuurtSensorDescription, ...] = (
 )
 
 
+def _restriction(item: dict[str, Any]) -> dict[str, Any]:
+    """One restriction for the attributes (without the internal id)."""
+    return {k: v for k, v in item.items() if k != "id" and v is not None}
+
+
+def _restrictions_at_address(data: HuisEnBuurtData) -> int | None:
+    if data.restrictions is None:
+        return None
+    return len(data.restrictions.get("at_address") or [])
+
+
+def _restrictions_nearby(data: HuisEnBuurtData) -> int | None:
+    if data.restrictions is None:
+        return None
+    count: int = data.restrictions.get("count") or 0
+    return count
+
+
+PARCEL_SENSORS: tuple[HuisEnBuurtSensorDescription, ...] = (
+    HuisEnBuurtSensorDescription(
+        key="restrictions_at_address",
+        translation_key="restrictions_at_address",
+        device="parcel",
+        attribution=ATTR_WKPB,
+        value_fn=_restrictions_at_address,
+        attrs_fn=lambda d: {
+            "restrictions": [
+                _restriction(x) for x in (d.restrictions or {}).get("at_address") or []
+            ],
+        },
+    ),
+    HuisEnBuurtSensorDescription(
+        key="restrictions_nearby",
+        translation_key="restrictions_nearby",
+        device="parcel",
+        attribution=ATTR_WKPB,
+        value_fn=_restrictions_nearby,
+        attrs_fn=lambda d: {
+            "radius": (d.restrictions or {}).get("radius"),
+            "by_group": (d.restrictions or {}).get("groups"),
+            "nearest": [
+                _restriction(x) for x in (d.restrictions or {}).get("nearest") or []
+            ],
+            "incomplete": (d.restrictions or {}).get("truncated"),
+        },
+    ),
+    HuisEnBuurtSensorDescription(
+        key="soil_type",
+        translation_key="soil_type",
+        device="parcel",
+        attribution=ATTR_SOIL,
+        device_class=SensorDeviceClass.ENUM,
+        options=SOIL_OPTIONS,
+        value_fn=lambda d: (d.soil or {}).get("group"),
+        attrs_fn=lambda d: {
+            "soil_name": (d.soil or {}).get("name"),
+            "texture": (d.soil or {}).get("texture"),
+            "soil_code": (d.soil or {}).get("code"),
+            "survey": (d.soil or {}).get("survey"),
+        },
+    ),
+)
+
+
 def _house_type_sensors(house_type: str) -> tuple[HuisEnBuurtSensorDescription, ...]:
     """Averages for the chosen house type in the neighbourhood."""
 
@@ -421,6 +488,7 @@ async def async_setup_entry(
     descriptions: list[HuisEnBuurtSensorDescription] = [
         *HOME_SENSORS,
         *NEIGHBOURHOOD_SENSORS,
+        *PARCEL_SENSORS,
     ]
     if entry.options.get(CONF_USE_3DBAG, True):
         descriptions.extend(ROOF_SENSORS)

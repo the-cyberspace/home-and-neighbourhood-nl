@@ -45,12 +45,15 @@ A Home Assistant integration that shows **facts about your home and your neighbo
   share of homes with solar panels, gas-free homes, owner-occupied homes, population density.
 - **Energy in the neighbourhood:** average gas and electricity use per home, also per house type (terraced, end-of-terrace,
   semi-detached, detached, apartment) and for the whole municipality.
+- **Your plot (Kadaster WKPB, BRO soil map):** public-law restrictions registered on the parcel of the address and
+  within 250 m (for example a listed monument, a municipal enforcement decision or a pre-emption right), and the soil
+  type at the address (sand, clay, peat, loam).
 - **Optional comparison:** your own gas and electricity use over the last 365 days against the neighbourhood average
   for your house type, as a percentage. This is computed locally from Home Assistant's long-term statistics.
 
 It only works for addresses in the Netherlands. No account, no API key, no cloud service of the maker.
 
-> **Bron: CBS, Kadaster/PDOK.** Roof heights: © 3DBAG by tudelft3d and 3DGI. See [Data and attribution](#data-sources-and-attribution).
+> **Bron: CBS, Kadaster/PDOK, BRO.** Roof heights: © 3DBAG by tudelft3d and 3DGI. See [Data and attribution](#data-sources-and-attribution).
 
 ## Installation
 
@@ -124,8 +127,8 @@ The comparison row needs a gas meter in the options, the "terraced house" row a 
 
 ## What you get
 
-Two service devices are created per entry, named after the entry title (the town of the address): for example
-**Gouda home** and **Gouda neighbourhood**. With an English user interface this gives entity IDs such as
+Three service devices are created per entry, named after the entry title (the town of the address): for example
+**Gouda home**, **Gouda neighbourhood** and **Gouda plot**. With an English user interface this gives entity IDs such as
 `sensor.gouda_home_build_year` and `sensor.gouda_neighbourhood_name`, unique per entry. Rename the entry before you add
 it, or rename the devices later, to get other entity IDs. Every sensor has an `attribution` attribute.
 Neighbourhood figures carry a `year` attribute: CBS fills in figures over several years, so each figure comes from the
@@ -149,8 +152,17 @@ newest edition that has a value (for example residents 2025, energy 2024, energy
 | Average home value (WOZ) | Neighbourhood | EUR | CBS publishes it in thousands of euros; shown in euros. |
 | Homes with solar panels, Gas-free homes | Neighbourhood | % | |
 | Open data fetched | Neighbourhood | timestamp | Diagnostic. |
+| Public restrictions on the parcel | Plot | – | Number of public-law restrictions (Wkpb) on the cadastral parcel that contains the address point. Attribute `restrictions`: per restriction the `group` (for example *Erfgoedwet*, *Gemeentewet*), `legal_basis`, `basis_code`, `since`, `authority` and `monument_number` where given. |
+| Public restrictions nearby | Plot | – | Number of restrictions within 250 m, the parcel itself included. Attributes: `radius`, `by_group` (count per group), `nearest` (the 10 nearest, with `distance` in m; 0 = on the parcel) and `incomplete` (true when PDOK returned its maximum of 500 in one go, which only happens in dense historic centres). |
+| Soil type | Plot | – | Enum sensor from the BRO soil map: `sand`, `clay`, `peat`, `loam` or `other`, shown translated. Attributes: `soil_name` (for example *Duinvaaggronden*), `texture`, `soil_code`, `survey`. *Unknown* in built-up areas: the soil map does not cover them. |
 
 A value is *unknown* when CBS keeps it secret (small neighbourhoods, code −99997) or has not published it yet.
+
+### Upgrading to 0.3.0
+
+0.3.0 adds the *plot* device with the three sensors above. Nothing else changes: existing entities and entity IDs stay
+as they are. The cached data of 0.2.x is kept; only the restrictions and the soil type are downloaded once after the
+update.
 
 ### Upgrading from 0.1.x
 
@@ -194,7 +206,8 @@ Changing the address later: **⋮ → Reconfigure**.
 
 - The integration wakes up **once a day**. Then it only recomputes the comparison with your own use, locally.
 - The open data is downloaded again **at most once every 30 days**, and right after you change the address or the
-  3DBAG option. It is cached in `.storage/huis_en_buurt.<entry id>`, so a restart does not download it again.
+  3DBAG option. Public-law restrictions change more often and are refreshed **once a week**; the soil type once every
+  30 days. It is cached in `.storage/huis_en_buurt.<entry id>`, so a restart does not download it again.
 - If PDOK or 3DBAG cannot be reached, the cached data stays in use and the integration retries after 6 hours at the
   earliest (one INFO line in the log, and one when it works again). Without any cached data the entry is set up
   again later by Home Assistant.
@@ -240,8 +253,9 @@ screenshots of these values.
   downloaded open data (in `.storage`). The street address itself is not stored; the entry title is the town.
 - Once a month the integration sends to **PDOK** (Kadaster, a Dutch government agency) the BAG ids of the address and
   its building and a tiny box (about 1 m) around the address point, and to **3DBAG** (if enabled) the BAG id of the
-  building. Like any web request this includes your IP address and a User-Agent
-  `HomeAssistant-HuisEnBuurtNL/<version>`. Nothing else is sent; there is no telemetry and nothing goes to the maker.
+  building. Once a week (restrictions) and once a month (soil map) it sends PDOK a box of about 250 m resp. 10 m
+  around the address point. Like any web request this includes your IP address and a User-Agent
+  `HomeAssistant-HuisEnBuurtNL/<version>` and, as PDOK asks, a `Referer` with the project page. Nothing else is sent; there is no telemetry and nothing goes to the maker.
 - Your own consumption is read from Home Assistant's statistics and **never leaves Home Assistant**.
 - The address, coordinates, ids and exact figures are not written to the log and are left out of diagnostics.
 
@@ -253,6 +267,8 @@ Measured on 13 December 2026 (compressed, demo address):
 |---|---|---|
 | Setup (search + choose) | 2 | ≈ 2 kB |
 | Open-data refresh (at most every 30 days) | 9 (8 without 3DBAG) | ≈ 33 kB (≈ 27 kB without 3DBAG) |
+| Restrictions (once a week) | 2 | ≈ 1–10 kB for a typical home; up to ≈ 130 kB in a historic town centre (Gouda demo) |
+| Soil type (once every 30 days) | 1 | ≈ 13 kB |
 | Daily wake-up, restart, reload | 0 | 0 |
 
 See [docs/data-usage.md](docs/data-usage.md).
@@ -265,6 +281,8 @@ See [docs/data-usage.md](docs/data-usage.md).
 | BAG (adres, verblijfsobject, pand) | Kadaster via PDOK | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) | Build year, floor area, intended use |
 | CBS Wijken en Buurten (Kerncijfers, editions 2023–2026) | CBS via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Neighbourhood figures |
 | 3DBAG | 3D geoinformation research group (TU Delft) and 3DGI | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit "© 3DBAG by tudelft3d and 3DGI", [copyright page](https://docs.3dbag.nl/en/copyright/) | Roof heights and roof area |
+| Publiekrechtelijke beperkingen (Wkpb, OGC API) | Kadaster via PDOK | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Restrictions on and near the parcel |
+| BRO Bodemkaart (WMS) | BRO (TNO/WUR) via PDOK | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Soil type |
 
 **Bron: CBS, Kadaster/PDOK.** Details, the changes made to the data and the disclaimer are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This project is not made, endorsed or supported by CBS, Kadaster,
@@ -279,6 +297,10 @@ PDOK, TU Delft, 3DGI or the Home Assistant project.
   are secret in small neighbourhoods; the comparison then falls back to the neighbourhood average.
 - The comparison needs at least 330 days of long-term statistics for the meter. The neighbourhood figure is for a
   calendar year, your own figure for the last 365 days, so weather differences are not corrected.
+- The Wkpb register shows restrictions registered with the Kadaster, not every rule that applies to a plot: the
+  rules of the municipal environmental plan (omgevingsplan) are not in it. A restriction on a neighbouring parcel is
+  shown with its distance to the nearest edge of that parcel.
+- The soil map has a scale of 1:50,000 and does not cover built-up areas, so the soil type is a general indication.
 - 3DBAG heights come from the AHN point cloud of a given year (attribute `point_cloud_year`); recent changes to the
   roof are not in it.
 
@@ -316,7 +338,8 @@ French).
 
 Huis & buurt NL toont **feiten over je woning en je buurt** uit Nederlandse open data: bouwjaar, gebruiksoppervlakte,
 gebruiksdoel en dakhoogtes van je adres (BAG, 3DBAG), en buurtcijfers van het CBS zoals inwoners, gemiddelde
-WOZ-waarde, woningen met zonnepanelen en het gemiddelde gas- en stroomverbruik per woning en per woningtype. Optioneel
+WOZ-waarde, woningen met zonnepanelen en het gemiddelde gas- en stroomverbruik per woning en per woningtype. Sinds
+0.3.0 ook de publiekrechtelijke beperkingen (Wkpb) op je perceel en binnen 250 m, en de bodemsoort (BRO Bodemkaart). Optioneel
 vergelijkt de integratie lokaal je eigen verbruik (langetermijnstatistieken) met het buurtgemiddelde; je verbruik gaat
 nergens naartoe. Installeren via **Instellingen → Marketplace** (of handmatig), daarna **Instellingen → Apparaten &
 diensten → Integratie toevoegen → Huis & buurt NL** en je adres zoeken. De integratie is beschikbaar in het Engels,
