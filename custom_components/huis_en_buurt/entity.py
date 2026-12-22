@@ -1,4 +1,4 @@
-"""Base entity for Huis & buurt NL."""
+"""Base entity for Home & Neighbourhood NL."""
 
 from __future__ import annotations
 

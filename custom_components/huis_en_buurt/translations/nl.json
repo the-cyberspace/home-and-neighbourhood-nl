@@ -195,7 +195,7 @@
   "issues": {
     "missing_entity": {
       "title": "Meter voor de vergelijking niet gevonden",
-      "description": "De entiteit {entity_id} die je voor de buurtvergelijking hebt gekozen, bestaat niet meer. Kies een andere meter in de opties van Huis & buurt NL of maak het veld leeg."
+      "description": "De entiteit {entity_id} die je voor de buurtvergelijking hebt gekozen, bestaat niet meer. Kies een andere meter in de opties van Home & Neighbourhood NL of maak het veld leeg."
     }
   }
 }

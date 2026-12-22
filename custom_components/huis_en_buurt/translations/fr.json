@@ -195,7 +195,7 @@
   "issues": {
     "missing_entity": {
       "title": "Compteur pour la comparaison introuvable",
-      "description": "L'entité {entity_id} choisie pour la comparaison avec le quartier n'existe plus. Choisissez un autre compteur dans les options de Huis & buurt NL ou videz le champ."
+      "description": "L'entité {entity_id} choisie pour la comparaison avec le quartier n'existe plus. Choisissez un autre compteur dans les options de Home & Neighbourhood NL ou videz le champ."
     }
   }
 }

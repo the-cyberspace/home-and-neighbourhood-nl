@@ -1,4 +1,4 @@
-"""Small async client for the open data used by Huis & buurt NL.
+"""Small async client for the open data used by Home & Neighbourhood NL.
 
 Only public, keyless open-data endpoints are used:
 
@@ -33,7 +33,7 @@ WKPB: str = (
 )
 WKPB_COLLECTIONS: tuple[str, ...] = ("pb_multipolygon", "pb_multilinestring")
 SOIL_WMS: str = "https://service.pdok.nl/bzk/bro-bodemkaart/wms/v1_0"
-PROJECT_URL: str = "https://github.com/the-cyberspace/huis-en-buurt-nl"
+PROJECT_URL: str = "https://github.com/the-cyberspace/home-and-neighbourhood-nl"
 
 TIMEOUT = aiohttp.ClientTimeout(total=30)
 MAX_SUGGESTIONS = 10

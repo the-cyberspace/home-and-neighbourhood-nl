@@ -102,7 +102,7 @@
       "kind": "page",
       "path": "config/integrations/integration/huis_en_buurt",
       "max_height": 540,
-      "alt": "The Huis & buurt NL integration page in Home Assistant with its icon and one entry for the public demo address in Gouda"
+      "alt": "The Home & Neighbourhood NL integration page in Home Assistant with its icon and one entry for the public demo address in Gouda"
     }
   ]
 }

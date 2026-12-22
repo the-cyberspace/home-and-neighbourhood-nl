@@ -1,4 +1,4 @@
-"""Data update coordinator for Huis & buurt NL."""
+"""Data update coordinator for Home & Neighbourhood NL."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Constants for Huis & buurt NL."""
+"""Constants for Home & Neighbourhood NL."""
 
 from __future__ import annotations
 

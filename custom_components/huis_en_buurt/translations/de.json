@@ -195,7 +195,7 @@
   "issues": {
     "missing_entity": {
       "title": "Zähler für den Vergleich nicht gefunden",
-      "description": "Die für den Nachbarschaftsvergleich gewählte Entität {entity_id} existiert nicht mehr. Wähle in den Optionen von Huis & buurt NL einen anderen Zähler oder leere das Feld."
+      "description": "Die für den Nachbarschaftsvergleich gewählte Entität {entity_id} existiert nicht mehr. Wähle in den Optionen von Home & Neighbourhood NL einen anderen Zähler oder leere das Feld."
     }
   }
 }

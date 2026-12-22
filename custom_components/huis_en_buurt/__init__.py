@@ -1,4 +1,4 @@
-"""Huis & buurt NL: your home and neighbourhood from Dutch open data."""
+"""Home & Neighbourhood NL: your home and neighbourhood from Dutch open data."""
 
 from __future__ import annotations
 
@@ -21,12 +21,12 @@ async def async_user_agent(hass: HomeAssistant) -> str:
     integration = await async_get_integration(hass, DOMAIN)
     return (
         f"HomeAssistant-HuisEnBuurtNL/{integration.version} "
-        "(+https://github.com/the-cyberspace/huis-en-buurt-nl)"
+        "(+https://github.com/the-cyberspace/home-and-neighbourhood-nl)"
     )
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: HuisEnBuurtConfigEntry) -> bool:
-    """Set up Huis & buurt NL from a config entry."""
+    """Set up Home & Neighbourhood NL from a config entry."""
     client = HuisEnBuurtClient(
         async_get_clientsession(hass), await async_user_agent(hass)
     )

@@ -1,1 +1,1 @@
-"""Tests for Huis & buurt NL."""
+"""Tests for Home & Neighbourhood NL."""

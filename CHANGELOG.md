@@ -2,6 +2,8 @@
 
 ## 0.3.0 (unreleased)
 
+- The repository is now called `home-and-neighbourhood-nl` and the integration shows as
+  **Home & Neighbourhood NL**. The domain stays `huis_en_buurt`, so existing entries and entity IDs do not change.
 - New device *<town> plot* with three sensors:
   - **Public restrictions on the parcel** and **Public restrictions nearby** (within 250 m) from the Kadaster
     register of public-law restrictions (Wkpb, PDOK OGC API): group, legal basis, authority, start date, monument

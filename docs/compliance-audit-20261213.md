@@ -41,7 +41,7 @@ is directly below the image — **OK**.
 
 - **PDOK** (PDC for users, Oct. 2023): free of charge, no key. §5.2.1 asks for a referer for *websites*; this
   integration runs server-side and identifies itself with a descriptive User-Agent
-  `HomeAssistant-HuisEnBuurtNL/<versie> (+https://github.com/the-cyberspace/huis-en-buurt-nl)`. No rate limit
+  `HomeAssistant-HuisEnBuurtNL/<versie> (+https://github.com/the-cyberspace/home-and-neighbourhood-nl)`. No rate limit
   published. PDOK itself sends `Cache-Control: public, max-age=3600`; we cache for 30 days (no prohibition found).
   **UNCERTAIN:** no written confirmation of fair use for many installations. The same question is in the
   draft email to PDOK for sun-shadow-card (not sent).
