@@ -17,7 +17,7 @@ import urllib.request
 DEMO_QUERY = "Markt 1 Gouda"
 OUT = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 UA = {
-    "User-Agent": "huis-en-buurt-nl-fixtures (+https://github.com/the-cyberspace/huis-en-buurt-nl)"
+    "User-Agent": "huis-en-buurt-nl-fixtures (+https://github.com/the-cyberspace/home-and-neighbourhood-nl)"
 }
 
 

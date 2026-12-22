@@ -1,4 +1,4 @@
-"""Fixtures for Huis & buurt NL tests.
+"""Fixtures for Home & Neighbourhood NL tests.
 
 All fixtures were recorded from the live services for a PUBLIC demo address
 (Markt 1, Gouda: the old town hall) with scripts/record_fixtures.py.

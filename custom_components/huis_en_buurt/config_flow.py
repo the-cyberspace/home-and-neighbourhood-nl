@@ -1,4 +1,4 @@
-"""Config flow for Huis & buurt NL."""
+"""Config flow for Home & Neighbourhood NL."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ from .const import (
 )
 from .coordinator import HuisEnBuurtConfigEntry
 
-DEFAULT_TITLE = "Huis & buurt NL"
+DEFAULT_TITLE = "Home & Neighbourhood NL"
 
 
 class HuisEnBuurtConfigFlow(ConfigFlow, domain=DOMAIN):

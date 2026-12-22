@@ -1,4 +1,4 @@
-"""Small async client for the open data used by Huis & buurt NL.
+"""Small async client for the open data used by Home & Neighbourhood NL.
 
 Only public, keyless open-data endpoints are used:
 

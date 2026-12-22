@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The repository is now called `home-and-neighbourhood-nl` and the integration shows as
+  **Home & Neighbourhood NL**. The domain stays `huis_en_buurt`, so existing entries and entity IDs do not change.
+
 ## 0.2.1 (2026-12-18)
 
 - Documentation only (the integration itself only gets the new version number): the README has the downloads badge,

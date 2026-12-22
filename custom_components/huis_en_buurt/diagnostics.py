@@ -1,4 +1,4 @@
-"""Diagnostics for Huis & buurt NL.
+"""Diagnostics for Home & Neighbourhood NL.
 
 The address, its BAG ids, the coordinates and the neighbourhood are redacted:
 together they identify where the user lives.

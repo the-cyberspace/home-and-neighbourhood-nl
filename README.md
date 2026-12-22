@@ -1,21 +1,21 @@
-# Huis & buurt NL
+# Home & Neighbourhood NL
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="custom_components/huis_en_buurt/brand/dark_icon.png">
-  <img src="custom_components/huis_en_buurt/brand/icon.png" alt="Huis & buurt NL icon: a house next to a grid of neighbourhood blocks" width="96">
+  <img src="custom_components/huis_en_buurt/brand/icon.png" alt="Home & Neighbourhood NL icon: a house next to a grid of neighbourhood blocks" width="96">
 </picture>
 
-<!-- Marketplace badge: change it to [![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=huis-en-buurt-nl&category=integration) once hacs/default pull request 16338 is merged. -->
+<!-- Marketplace badge: change it to [![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=home-and-neighbourhood-nl&category=integration) once hacs/default pull request 16338 is merged. -->
 [![Marketplace: pending approval](https://img.shields.io/badge/Marketplace-pending%20approval-orange)](https://github.com/hacs/default/pull/16338)
-[![Latest release](https://img.shields.io/github/v/release/the-cyberspace/huis-en-buurt-nl?label=release)](https://github.com/the-cyberspace/huis-en-buurt-nl/releases/latest)
-[![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fhuis-en-buurt-nl%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/huis-en-buurt-nl/blob/main/hacs.json)
-[![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/huis-en-buurt-nl/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/huis-en-buurt-nl/actions/workflows/validate.yml)
-[![Licence](https://img.shields.io/github/license/the-cyberspace/huis-en-buurt-nl?label=licence)](https://github.com/the-cyberspace/huis-en-buurt-nl/blob/main/LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/the-cyberspace/home-and-neighbourhood-nl?label=release)](https://github.com/the-cyberspace/home-and-neighbourhood-nl/releases/latest)
+[![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fhome-and-neighbourhood-nl%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/home-and-neighbourhood-nl/blob/main/hacs.json)
+[![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/home-and-neighbourhood-nl/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/home-and-neighbourhood-nl/actions/workflows/validate.yml)
+[![Licence](https://img.shields.io/github/license/the-cyberspace/home-and-neighbourhood-nl?label=licence)](https://github.com/the-cyberspace/home-and-neighbourhood-nl/blob/main/LICENSE)
 
-[![GitHub stars](https://img.shields.io/github/stars/the-cyberspace/huis-en-buurt-nl?style=flat&label=stars)](https://github.com/the-cyberspace/huis-en-buurt-nl/stargazers)
-[![Downloads of all releases](https://img.shields.io/github/downloads/the-cyberspace/huis-en-buurt-nl/total?label=downloads)](https://github.com/the-cyberspace/huis-en-buurt-nl/releases)
-[![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/huis-en-buurt-nl?label=last%20commit)](https://github.com/the-cyberspace/huis-en-buurt-nl/commits/main)
-[![Open issues](https://img.shields.io/github/issues/the-cyberspace/huis-en-buurt-nl?label=open%20issues)](https://github.com/the-cyberspace/huis-en-buurt-nl/issues)
+[![GitHub stars](https://img.shields.io/github/stars/the-cyberspace/home-and-neighbourhood-nl?style=flat&label=stars)](https://github.com/the-cyberspace/home-and-neighbourhood-nl/stargazers)
+[![Downloads of all releases](https://img.shields.io/github/downloads/the-cyberspace/home-and-neighbourhood-nl/total?label=downloads)](https://github.com/the-cyberspace/home-and-neighbourhood-nl/releases)
+[![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/home-and-neighbourhood-nl?label=last%20commit)](https://github.com/the-cyberspace/home-and-neighbourhood-nl/commits/main)
+[![Open issues](https://img.shields.io/github/issues/the-cyberspace/home-and-neighbourhood-nl?label=open%20issues)](https://github.com/the-cyberspace/home-and-neighbourhood-nl/issues)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-and-neighbourhood-dark.png">
@@ -34,7 +34,7 @@ only. Setup: search for the address, then pick the right match from the PDOK res
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
-  <img alt="The Huis & buurt NL integration page in Home Assistant with its icon and one entry for the public demo address in Gouda" src="docs/images/integration-page-light.png" width="560">
+  <img alt="The Home & Neighbourhood NL integration page in Home Assistant with its icon and one entry for the public demo address in Gouda" src="docs/images/integration-page-light.png" width="560">
 </picture>
 
 A Home Assistant integration that shows **facts about your home and your neighbourhood** from Dutch open data:
@@ -54,21 +54,21 @@ It only works for addresses in the Netherlands. No account, no API key, no cloud
 
 ## Installation
 
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=huis-en-buurt-nl&category=integration)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=home-and-neighbourhood-nl&category=integration)
 [![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=huis_en_buurt)
 
 ### Home Assistant Marketplace
 
-1. Open **Settings → Marketplace**, search for **Huis & buurt NL** and install it.
+1. Open **Settings → Marketplace**, search for **Home & Neighbourhood NL** and install it.
    Until it is listed in the Marketplace catalogue, add it from its link: select **Add from link** (top
-   right), paste `https://github.com/the-cyberspace/huis-en-buurt-nl` and select **Add**. The type is detected automatically. Adding from a
+   right), paste `https://github.com/the-cyberspace/home-and-neighbourhood-nl` and select **Add**. The type is detected automatically. Adding from a
    link asks you to connect a GitHub account to the Marketplace first (you enter a one-time code on GitHub).
    The first time you open the Marketplace, it asks you to confirm that you understand the risks of community content.
 2. Restart Home Assistant.
 
 ### Manual
 
-1. Copy `custom_components/huis_en_buurt` from the [latest release](https://github.com/the-cyberspace/huis-en-buurt-nl/releases)
+1. Copy `custom_components/huis_en_buurt` from the [latest release](https://github.com/the-cyberspace/home-and-neighbourhood-nl/releases)
    to `<config>/custom_components/huis_en_buurt`.
 2. Restart Home Assistant.
 
@@ -159,7 +159,7 @@ The unique IDs did not change, so Home Assistant keeps your existing entities, t
 IDs** (for example `sensor.home_build_year` stays `sensor.home_build_year`); dashboards and automations keep working.
 Only the displayed names change (for example *Gouda home Build year* instead of *Home Build year*), unless you renamed
 them yourself. New installations get the new entity IDs. If you want the new IDs on an existing installation, use
-**Settings → Devices & services → Huis & buurt NL → (each of the two devices) → ⋮ → Recreate entity IDs**, and update
+**Settings → Devices & services → Home & Neighbourhood NL → (each of the two devices) → ⋮ → Recreate entity IDs**, and update
 your dashboards and automations afterwards.
 
 *Intended use* now has readable states (`residential`, `office`, `mixed`, …) instead of the raw BAG codes. If an
@@ -168,7 +168,7 @@ use the `bag_codes` attribute.
 
 ## Setup
 
-**Settings → Devices & services → Add integration → Huis & buurt NL.**
+**Settings → Devices & services → Add integration → Home & Neighbourhood NL.**
 
 1. Enter an address: street and house number with the town (`Markt 1 Gouda`), or postcode and house number
    (`2801 JG 1`).
@@ -179,7 +179,7 @@ YAML configuration is not supported.
 
 ### Options
 
-**Settings → Devices & services → Huis & buurt NL → Configure.**
+**Settings → Devices & services → Home & Neighbourhood NL → Configure.**
 
 | Option | Default | Description |
 |---|---|---|
@@ -292,12 +292,12 @@ PDOK, TU Delft, 3DGI or the Home Assistant project.
   `not_enough_history` (less than 330 days), `no_reference` (no neighbourhood figure), `entity_not_ready` (Home Assistant is still
   starting or the meter has not loaded yet; the comparison is redone as soon as it has), `entity_missing` (the meter
   was removed or disabled; a repair issue explains how to fix it).
-- Diagnostics: **Settings → Devices & services → Huis & buurt NL → ⋮ → Download diagnostics** (address and figures
+- Diagnostics: **Settings → Devices & services → Home & Neighbourhood NL → ⋮ → Download diagnostics** (address and figures
   are redacted).
 
 ## Removal
 
-Settings → Devices & services → Huis & buurt NL → ⋮ → **Delete**. This also removes the cached data in `.storage`.
+Settings → Devices & services → Home & Neighbourhood NL → ⋮ → **Delete**. This also removes the cached data in `.storage`.
 Then uninstall it in the Marketplace (or delete `custom_components/huis_en_buurt`) and restart Home Assistant.
 
 ## Languages
@@ -314,12 +314,12 @@ French).
 
 ### Nederlands
 
-Huis & buurt NL toont **feiten over je woning en je buurt** uit Nederlandse open data: bouwjaar, gebruiksoppervlakte,
+Home & Neighbourhood NL toont **feiten over je woning en je buurt** uit Nederlandse open data: bouwjaar, gebruiksoppervlakte,
 gebruiksdoel en dakhoogtes van je adres (BAG, 3DBAG), en buurtcijfers van het CBS zoals inwoners, gemiddelde
 WOZ-waarde, woningen met zonnepanelen en het gemiddelde gas- en stroomverbruik per woning en per woningtype. Optioneel
 vergelijkt de integratie lokaal je eigen verbruik (langetermijnstatistieken) met het buurtgemiddelde; je verbruik gaat
 nergens naartoe. Installeren via **Instellingen → Marketplace** (of handmatig), daarna **Instellingen → Apparaten &
-diensten → Integratie toevoegen → Huis & buurt NL** en je adres zoeken. De integratie is beschikbaar in het Engels,
+diensten → Integratie toevoegen → Home & Neighbourhood NL** en je adres zoeken. De integratie is beschikbaar in het Engels,
 Nederlands, Frans en Duits; verbeteringen aan de vertalingen zijn welkom via een pull request.
 
 ## Development
@@ -345,7 +345,7 @@ Bug reports, ideas, translations and pull requests are welcome. Please read the 
 [contributing guide](https://github.com/the-cyberspace/.github/blob/main/CONTRIBUTING.md) first.
 
 New ideas and extensions are always welcome. Open a
-[feature request](https://github.com/the-cyberspace/huis-en-buurt-nl/issues/new?template=feature_request.yml) and describe what you would like to see.
+[feature request](https://github.com/the-cyberspace/home-and-neighbourhood-nl/issues/new?template=feature_request.yml) and describe what you would like to see.
 
 This project builds on other open source projects and open data. You can find them in
 [Why open source](https://the-cyberspace.github.io/open-koppelingen/en/open-source/).

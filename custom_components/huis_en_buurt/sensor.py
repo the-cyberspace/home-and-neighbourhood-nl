@@ -1,4 +1,4 @@
-"""Sensors for Huis & buurt NL."""
+"""Sensors for Home & Neighbourhood NL."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ ATTR_COMPARE = "Bron: CBS (buurtgemiddelde); eigen verbruik uit Home Assistant"
 
 @dataclass(frozen=True, kw_only=True)
 class HuisEnBuurtSensorDescription(SensorEntityDescription):
-    """Describes a Huis & buurt sensor."""
+    """Describes a Home & Neighbourhood sensor."""
 
     device: str
     value_fn: Callable[[HuisEnBuurtData], Any]
@@ -444,7 +444,7 @@ async def async_setup_entry(
 
 
 class HuisEnBuurtSensor(HuisEnBuurtEntity, SensorEntity):
-    """A Huis & buurt sensor."""
+    """A Home & Neighbourhood sensor."""
 
     entity_description: HuisEnBuurtSensorDescription
 
