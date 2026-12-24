@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from unittest.mock import patch
 
 from homeassistant.const import (
@@ -15,6 +17,7 @@ from homeassistant.helpers import (
     entity_registry as er,
     issue_registry as ir,
 )
+from homeassistant.util import slugify
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.test_util.aiohttp import (
@@ -27,6 +30,7 @@ from custom_components.huis_en_buurt.const import (
     CONF_HOUSE_TYPE,
     DOMAIN,
 )
+from custom_components.huis_en_buurt.entity import KEY_OBJECT_IDS
 
 from .conftest import SOIL_URL, WKPB_URL, load, register_open_data
 
@@ -549,3 +553,41 @@ async def test_parcel_sensors_without_data(
     )
     # The main data is not affected.
     assert hass.states.get("sensor.gouda_home_build_year").state == "1459"
+
+
+async def test_entity_ids_are_english_in_other_languages(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """A Dutch installation gets English entity IDs and Dutch names."""
+    hass.config.language = "nl"
+    await _setup(hass, mock_config_entry)
+
+    ids = sorted(
+        e.entity_id
+        for e in er.async_entries_for_config_entry(
+            entity_registry, mock_config_entry.entry_id
+        )
+    )
+    assert "sensor.gouda_home_build_year" in ids
+    assert "sensor.gouda_neighbourhood_name" in ids
+    assert "sensor.gouda_plot_soil_type" in ids
+    assert not [i for i in ids if "woning" in i or "buurt" in i or "perceel" in i]
+    state = hass.states.get("sensor.gouda_home_build_year")
+    assert state is not None
+    assert state.attributes["friendly_name"] != "Gouda home Build year"
+
+
+def test_key_object_ids_follow_english_names() -> None:
+    """The suggested entity IDs match the English entity names."""
+    names = json.loads(
+        (
+            Path(__file__).parent.parent
+            / "custom_components/huis_en_buurt/translations/en.json"
+        ).read_text(encoding="utf-8")
+    )["entity"]["sensor"]
+    assert {
+        key: slugify(value["name"]) for key, value in names.items()
+    } == KEY_OBJECT_IDS

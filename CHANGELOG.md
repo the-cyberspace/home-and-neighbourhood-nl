@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (unreleased)
+
+- New entities get English entity IDs in every language. Home Assistant derives entity IDs from the translated names,
+  so a Dutch installation got IDs such as `sensor.gouda_woning_bouwjaar`; they are now the same as in English
+  (`sensor.gouda_home_build_year`, `sensor.gouda_plot_soil_type`). Existing entities keep their entity IDs.
+
 ## 0.3.0 (2026-12-22)
 
 - The repository is now called `home-and-neighbourhood-nl` and the integration shows as
