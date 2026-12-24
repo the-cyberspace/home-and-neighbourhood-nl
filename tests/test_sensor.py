@@ -580,6 +580,34 @@ async def test_entity_ids_are_english_in_other_languages(
     assert state.attributes["friendly_name"] != "Gouda home Build year"
 
 
+async def test_upgrade_in_dutch_keeps_old_ids_and_adds_english_ones(
+    hass: HomeAssistant,
+    open_data: AiohttpClientMocker,
+    mock_config_entry: MockConfigEntry,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """0.3.0 -> 0.3.1 in a Dutch installation.
+
+    Entities that 0.3.0 registered with a Dutch entity ID keep it; an entity
+    that did not exist yet gets an English entity ID.
+    """
+    hass.config.language = "nl"
+    mock_config_entry.add_to_hass(hass)
+    entry_id = mock_config_entry.entry_id
+    entity_registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        f"{entry_id}_build_year",
+        suggested_object_id="gouda_woning_bouwjaar",
+        config_entry=mock_config_entry,
+    )
+    await _setup(hass, mock_config_entry)
+
+    assert hass.states.get("sensor.gouda_woning_bouwjaar").state == "1459"
+    assert hass.states.get("sensor.gouda_home_build_year") is None
+    assert hass.states.get("sensor.gouda_home_intended_use") is not None
+
+
 def test_key_object_ids_follow_english_names() -> None:
     """The suggested entity IDs match the English entity names."""
     names = json.loads(

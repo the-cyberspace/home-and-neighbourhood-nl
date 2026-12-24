@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1 (unreleased)
+## 0.3.1 (2026-12-24)
 
 - New entities get English entity IDs in every language. Home Assistant derives entity IDs from the translated names,
   so a Dutch installation got IDs such as `sensor.gouda_woning_bouwjaar`; they are now the same as in English
