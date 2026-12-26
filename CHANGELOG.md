@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.2 (unreleased)
+## 0.3.2 (2026-12-26)
 
 - 3DBAG changed its endpoints in release v20261215. The roof sensors now use
   `api.3dbag.nl/latest/features/...`; the old path only redirects to a frozen archive of release v20250903 for a
