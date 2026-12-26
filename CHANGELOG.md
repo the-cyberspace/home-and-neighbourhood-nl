@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 (unreleased)
+
+- 3DBAG changed its endpoints in release v20261215. The roof sensors now use
+  `api.3dbag.nl/latest/features/...`; the old path only redirects to a frozen archive of release v20250903 for a
+  migration period. The new release names the NAP heights `b3_z_*` instead of `b3_h_*`; both are read, so the roof
+  sensors keep working before and after the switch.
+
 ## 0.3.1 (2026-12-24)
 
 - New entities get English entity IDs in every language. Home Assistant derives entity IDs from the translated names,

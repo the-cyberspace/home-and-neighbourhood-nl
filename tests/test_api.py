@@ -143,6 +143,22 @@ async def test_roof_variants(
     assert await client.async_get_roof(PAND_ID) is None
 
 
+async def test_roof_new_attribute_names(
+    client: HuisEnBuurtClient, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """3DBAG v20261215 renamed the NAP heights from b3_h_* to b3_z_*; both work."""
+    data = load("3dbag.json")
+    attrs = data["feature"]["CityObjects"][f"NL.IMBAG.Pand.{PAND_ID}"]["attributes"]
+    old = {k: attrs.pop(k) for k in [k for k in attrs if k.startswith("b3_h_")]}
+    attrs.update({"b3_z_" + k[5:]: v for k, v in old.items()})
+    aioclient_mock.get(DBAG_URL.format(pand_id=PAND_ID), json=data)
+    roof = await client.async_get_roof(PAND_ID)
+    assert roof is not None
+    assert roof["ridge_source"] == "ridge"
+    assert roof["ridge_height"] == round(old["b3_h_nok"] - old["b3_h_maaiveld"], 1)
+    assert roof["roof_height_median"] == round(old["b3_h_dak_50p"] - old["b3_h_maaiveld"], 1)
+
+
 async def test_neighbourhood_outside_nl(
     client: HuisEnBuurtClient, aioclient_mock: AiohttpClientMocker
 ) -> None:

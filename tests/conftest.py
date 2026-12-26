@@ -28,7 +28,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
 PDOK = "https://api.pdok.nl"
 BAG = f"{PDOK}/kadaster/bag/ogc/v2/collections"
 SEARCH_URL = f"{PDOK}/kadaster/location-api/v1/search"
-DBAG_URL = "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.{pand_id}"
+DBAG_URL = "https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.{pand_id}"
 WKPB_URL = (
     f"{PDOK}/kadaster/brk-publiekrechtelijke-beperkingen-wkpb/ogc/v1/collections/"
     "{collection}/items"
