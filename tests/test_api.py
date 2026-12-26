@@ -156,7 +156,9 @@ async def test_roof_new_attribute_names(
     assert roof is not None
     assert roof["ridge_source"] == "ridge"
     assert roof["ridge_height"] == round(old["b3_h_nok"] - old["b3_h_maaiveld"], 1)
-    assert roof["roof_height_median"] == round(old["b3_h_dak_50p"] - old["b3_h_maaiveld"], 1)
+    assert roof["roof_height_median"] == round(
+        old["b3_h_dak_50p"] - old["b3_h_maaiveld"], 1
+    )
 
 
 async def test_neighbourhood_outside_nl(
