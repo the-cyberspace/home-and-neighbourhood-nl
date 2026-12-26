@@ -74,7 +74,7 @@ def main() -> None:
         save(f"pand_{i}.json", pand)
         pand_ids.append(pand["properties"]["identificatie"])
     _, dbag = get(
-        f"https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.{pand_ids[0]}"
+        f"https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.{pand_ids[0]}"
     )
     dbag.pop("links", None)
     save("3dbag.json", dbag)

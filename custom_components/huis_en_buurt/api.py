@@ -26,7 +26,9 @@ PDOK: str = "https://api.pdok.nl"
 LOCATION_SEARCH: str = f"{PDOK}/kadaster/location-api/v1/search"
 BAG: str = f"{PDOK}/kadaster/bag/ogc/v2/collections"
 KWB: str = PDOK + "/cbs/wijken-en-buurten-{year}/ogc/v1/collections/{collection}/items"
-DBAG: str = "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.{pand_id}"
+# 3DBAG moved its endpoints in release v20261215; "latest" follows new releases. The old
+# /collections/... path redirects to a frozen archive of v20250903 for a migration period only.
+DBAG: str = "https://api.3dbag.nl/latest/features/collections/pand/items/NL.IMBAG.Pand.{pand_id}"
 WKPB: str = (
     PDOK + "/kadaster/brk-publiekrechtelijke-beperkingen-wkpb/ogc/v1/collections/"
     "{collection}/items"
@@ -395,19 +397,25 @@ class HuisEnBuurtClient:
             return None
         objects = (data.get("feature") or {}).get("CityObjects") or {}
         attrs = (objects.get(f"NL.IMBAG.Pand.{pand_id}") or {}).get("attributes") or {}
-        ground = attrs.get("b3_h_maaiveld")
+
+        def height(name: str) -> Any:
+            # Since 3DBAG v20261215 the NAP heights are b3_z_*; older releases used b3_h_*.
+            val = attrs.get(f"b3_z_{name}")
+            return val if val is not None else attrs.get(f"b3_h_{name}")
+
+        ground = height("maaiveld")
         if not isinstance(ground, (int, float)):
             return None
 
-        def above(key: str) -> float | None:
-            val = attrs.get(key)
+        def above(name: str) -> float | None:
+            val = height(name)
             return round(val - ground, 1) if isinstance(val, (int, float)) else None
 
-        ridge = above("b3_h_nok")
+        ridge = above("nok")
         ridge_source = "ridge"
         if ridge is None:
             # Flat roofs have no ridge; 3DBAG advises the 70th percentile there.
-            ridge = above("b3_h_dak_70p")
+            ridge = above("dak_70p")
             ridge_source = "roof_70p"
         flat = attrs.get("b3_opp_dak_plat")
         slanted = attrs.get("b3_opp_dak_schuin")
@@ -417,7 +425,7 @@ class HuisEnBuurtClient:
         return {
             "ridge_height": ridge,
             "ridge_source": ridge_source,
-            "roof_height_median": above("b3_h_dak_50p"),
+            "roof_height_median": above("dak_50p"),
             "roof_area": area,
             "roof_area_flat": flat,
             "roof_area_slanted": slanted,
