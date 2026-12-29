@@ -62,9 +62,6 @@ It only works for addresses in the Netherlands. No account, no API key, no cloud
 ### Home Assistant Marketplace
 
 1. Open **Settings → Marketplace**, search for **Home & Neighbourhood NL** and install it.
-   Until it is listed in the Marketplace catalogue, add it from its link: select **Add from link** (top
-   right), paste `https://github.com/the-cyberspace/home-and-neighbourhood-nl` and select **Add**. The type is detected automatically. Adding from a
-   link asks you to connect a GitHub account to the Marketplace first (you enter a one-time code on GitHub).
    The first time you open the Marketplace, it asks you to confirm that you understand the risks of community content.
 2. Restart Home Assistant.
 
